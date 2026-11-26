@@ -11,7 +11,7 @@
   --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#F5F6F8; --ink:#1A2233; --muted:#667085; --line:#E5E7EB; color-scheme:light;
   --navy:#141E38; --navy-ink:#FFFFFF; --accent:#F78C26; --accent-ink:#1A2233; --accent-text:#C2620A; --accent-soft:#FFF4EA;
   --good:#1F8A4C; --good-bg:#E3F4EA; --warn:#A86200; --warn-bg:#FFF1DC; --bad:#C0392B; --bad-bg:#FBE6E3; --info-bg:#E6ECF8;
-  --f-head:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-te:"Noto Sans Telugu","Inter",sans-serif;
+  --f-head:"Inter","Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter","Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",sans-serif; --f-te:"Noto Sans Telugu","Inter",sans-serif;
   --r:10px;
 }
 *{box-sizing:border-box}
@@ -144,6 +144,11 @@ input[type=number]{font-variant-numeric:tabular-nums}
 }
 @media (max-width:480px){.fg{grid-template-columns:minmax(0,1fr)} h1{font-size:22px}}
 .logo{width:32px;height:32px;flex:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 10px 14px;width:fit-content}
+.lang button{font:inherit;font-size:12px;font-weight:600;border:0;background:var(--surface);color:var(--muted);padding:6px 10px;cursor:pointer}
+.lang button.on{background:var(--ink);color:var(--surface)}
+.mtop .lang{margin:0 0 0 auto}
+html[lang=te] *{letter-spacing:0!important;text-transform:none!important}
 .brand{display:flex;gap:10px;align-items:center}
 .mtop{display:none}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r)}
@@ -156,7 +161,7 @@ input[type=number]{font-variant-numeric:tabular-nums}
 .morelist a{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .morelist a small{font-family:var(--f-te);color:var(--muted);font-weight:400}
 @media (max-width:900px){
-  .brand,.rail .foot{display:none}
+  .brand,.rail .foot,.rail>.lang{display:none}
   .mtop{display:flex;align-items:center;gap:10px;margin-bottom:4px}
   .mtop b{font-size:16px}
   .mtop a{margin-left:auto;font-size:12px;color:var(--muted);text-decoration:none}
@@ -181,14 +186,123 @@ input[type=number]{font-variant-numeric:tabular-nums}
 <div class="app">
   <nav class="rail" aria-label="Sections">
     <div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#F78C26"/><path d="M7 23V11h18v12" fill="none" stroke="#1A2233" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 11v12M15 11v12M19 11v12" stroke="#1A2233" stroke-width="2"/><path d="M5 25h22" stroke="#1A2233" stroke-width="2.2" stroke-linecap="round"/></svg><div><b>Revanth Autozone</b><span>Business books</span></div></div>
+    <div class="lang" role="group" aria-label="Language"><button data-act="lang" data-v="en">English</button><button data-act="lang" data-v="te">తెలుగు</button></div>
     <div class="nav" id="nav"></div>
     <div class="foot" id="syncnote">Opening your books…</div>
   </nav>
-  <main><div class="mtop"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#F78C26"/><path d="M7 23V11h18v12" fill="none" stroke="#1A2233" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 11v12M15 11v12M19 11v12" stroke="#1A2233" stroke-width="2"/><path d="M5 25h22" stroke="#1A2233" stroke-width="2.2" stroke-linecap="round"/></svg><b>Revanth Autozone</b><a href="#settings">Settings</a></div><div class="wrap" id="view"><div class="empty"><b>Opening your books…</b>Loading quotes, jobs, workers and stock.</div></div></main>
+  <main><div class="mtop"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#F78C26"/><path d="M7 23V11h18v12" fill="none" stroke="#1A2233" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 11v12M15 11v12M19 11v12" stroke="#1A2233" stroke-width="2"/><path d="M5 25h22" stroke="#1A2233" stroke-width="2.2" stroke-linecap="round"/></svg><b>Revanth Autozone</b><div class="lang" role="group" aria-label="Language"><button data-act="lang" data-v="en">English</button><button data-act="lang" data-v="te">తెలుగు</button></div></div><div class="wrap" id="view"><div class="empty"><b>Opening your books…</b>Loading quotes, jobs, workers and stock.</div></div></main>
 </div>
 <div id="modal"></div>
 
 <script>
+/* ---------- language ---------- */
+const TE={
+"Home":"హోమ్","Quotes":"కొటేషన్లు","Jobs":"పనులు","Workers":"కార్మికులు","Stock":"స్టాక్","Money":"డబ్బు","Reports":"రిపోర్టులు","Settings":"సెట్టింగ్స్","More":"ఇంకా","Today":"ఈరోజు","Business books":"వ్యాపార లెక్కలు","Sections":"విభాగాలు",
+"Saved on this device only":"ఈ ఫోన్‌లో మాత్రమే సేవ్ అవుతుంది","Synced · shared books":"ఆన్‌లైన్‌లో సేవ్ అయింది","Opening your books…":"మీ లెక్కలు తెరుస్తోంది…","Still connecting… figures may be incomplete":"ఇంకా కనెక్ట్ అవుతోంది… లెక్కలు పూర్తిగా ఉండకపోవచ్చు",
+"New quote":"కొత్త కొటేషన్","Mark attendance":"హాజరు వేయండి","Received this month":"ఈ నెల వచ్చింది","Spent this month":"ఈ నెల ఖర్చు","Still to collect":"ఇంకా రావాల్సింది","Jobs running":"జరుగుతున్న పనులు","materials, jobs, shop, wages":"సామాను, పనులు, షాప్, జీతాలు",
+"Cash this month":"ఈ నెల డబ్బు","Money in vs money out":"వచ్చింది vs పోయింది","All jobs":"అన్ని పనులు","Needs attention":"చూడాల్సినవి","No running jobs":"జరుగుతున్న పనులు లేవు","When a customer accepts a quote, it becomes a job here.":"కస్టమర్ కొటేషన్ ఒప్పుకుంటే, అది ఇక్కడ పనిగా వస్తుంది.",
+"All clear":"అంతా సరిగ్గా ఉంది","Nothing is waiting on you right now.":"ఇప్పుడు మీ కోసం ఏదీ ఆగి లేదు.","Attendance not complete":"హాజరు పూర్తి కాలేదు","Mark":"వేయండి","Record payment":"పేమెంట్ రాయండి","Buy":"కొనండి","Open":"తెరవండి",
+"Gate sizes in feet and inches, GST added, PDF and WhatsApp ready.":"గేట్ సైజు అడుగులు, అంగుళాల్లో. GST కలిపి, PDF మరియు WhatsApp సిద్ధం.","All":"అన్నీ","Draft":"డ్రాఫ్ట్","Sent":"పంపినవి","Accepted":"ఒప్పుకున్నవి","Lost":"పోయినవి",
+"Quote no.":"కొటేషన్ నం.","Date":"తేదీ","Customer":"కస్టమర్","Gate":"గేట్","Total":"మొత్తం","Status":"స్థితి","No quotes yet":"ఇంకా కొటేషన్లు లేవు","Tap New quote, pick the gate, type width and height, and the price and GST work themselves out.":"కొత్త కొటేషన్ నొక్కండి, గేట్ ఎంచుకోండి, వెడల్పు ఎత్తు టైప్ చేయండి. ధర, GST ఆటోమేటిక్‌గా వస్తాయి.",
+"draft":"డ్రాఫ్ట్","sent":"పంపారు","accepted":"ఒప్పుకున్నారు","lost":"పోయింది","survey":"సర్వే","fabrication":"తయారీ","painting":"పెయింటింగ్","installation":"ఫిట్టింగ్","done":"పూర్తి","service":"సర్వీస్",
+"Survey":"సర్వే","Fabrication":"తయారీ","Painting":"పెయింటింగ్","Installation":"ఫిట్టింగ్","Done":"పూర్తి","Service":"సర్వీస్","Active":"జరుగుతున్నవి",
+"Every gate order, from site survey to handover, with its live cost and profit.":"ప్రతి గేట్ ఆర్డర్, సర్వే నుంచి అప్పగించే వరకు, ఖర్చు మరియు లాభంతో.","Value":"విలువ","Cost so far":"ఇప్పటి ఖర్చు","Profit":"లాభం","No jobs here":"ఇక్కడ పనులు లేవు","Jobs come from accepted quotes. Open a quote and tap Customer accepted.":"ఒప్పుకున్న కొటేషన్ల నుంచి పనులు వస్తాయి. కొటేషన్ తెరిచి కస్టమర్ ఒప్పుకున్నారు నొక్కండి.",
+"Daily attendance, the job each person worked on, and the month's salary.":"రోజువారీ హాజరు, ఎవరు ఏ పని చేశారు, నెల జీతం.","Add worker":"కార్మికుడిని చేర్చండి","Attendance":"హాజరు","Salary":"జీతం","P present · H half day · A absent · L leave":"P హాజరు · H సగం రోజు · A గైర్హాజరు · L సెలవు","Mark all present":"అందరూ హాజరు",
+"Shop work / no job":"షాప్ పని / పని లేదు","OT hrs":"OT గంటలు","Overtime hours":"ఓవర్‌టైమ్ గంటలు","Pick the job each worker was on. That day's wage is added to that job's labour cost, so its profit stays correct.":"ప్రతి కార్మికుడు ఏ పని చేశాడో ఎంచుకోండి. ఆ రోజు కూలీ ఆ పని ఖర్చులో కలుస్తుంది, కాబట్టి లాభం సరిగ్గా ఉంటుంది.",
+"No workers yet":"ఇంకా కార్మికులు లేరు","Add your welders, fitters and helpers in the Workers tab, then mark them here each evening.":"కార్మికులు ట్యాబ్‌లో వెల్డర్లు, ఫిట్టర్లు, హెల్పర్లను చేర్చండి, తర్వాత ప్రతి సాయంత్రం ఇక్కడ హాజరు వేయండి.","Add workers first.":"ముందు కార్మికులను చేర్చండి.","Add each worker with their role and daily wage or monthly salary.":"ప్రతి కార్మికుడిని పని, రోజు కూలీ లేదా నెల జీతంతో చేర్చండి.",
+"Month":"నెల","Download sheet (CSV)":"షీట్ డౌన్‌లోడ్ (CSV)","Worker":"కార్మికుడు","Days":"రోజులు","OT h":"OT గం.","Gross":"మొత్తం జీతం","Advance":"అడ్వాన్స్","PF+ESI":"PF+ESI","Net":"చేతికి","Paid":"ఇచ్చింది","Balance":"బాకీ","Pay":"ఇవ్వండి",
+"Daily workers: days × daily wage. Monthly workers: salary ÷ days in month × (days worked + Sundays). Overtime pays 1.5× the hourly rate. Advances given this month are cut from net pay.":"రోజు కూలీ: రోజులు × కూలీ. నెల జీతం: జీతం ÷ నెల రోజులు × (పని రోజులు + ఆదివారాలు). ఓవర్‌టైమ్ గంట రేటుకు 1.5 రెట్లు. ఈ నెల అడ్వాన్స్ జీతంలో కట్ అవుతుంది.",
+"Name":"పేరు","Role":"పని","Wage":"కూలీ","Phone":"ఫోన్","Joined":"చేరిన తేదీ","PF/ESI":"PF/ESI","Edit":"మార్చండి","left":"మానేశారు","Yes":"అవును","No":"కాదు","daily":"రోజు కూలీ","monthly":"నెల జీతం",
+"Welder":"వెల్డర్","Fitter":"ఫిట్టర్","Helper":"హెల్పర్","Electrician":"ఎలక్ట్రీషియన్","Driver":"డ్రైవర్","Supervisor":"సూపర్‌వైజర్",
+"Steel, HPL sheets, motors and parts in the godown. Buying adds stock; issuing to a job adds to that job's cost.":"గోడౌన్‌లో స్టీల్, HPL షీట్లు, మోటార్లు, పార్ట్స్. కొంటే స్టాక్ పెరుగుతుంది; పనికి ఇస్తే ఆ పని ఖర్చులో కలుస్తుంది.","Add material":"సామాను చేర్చండి",
+"Stock value (at average buying rate)":"స్టాక్ విలువ (సగటు కొనుగోలు రేటు)","Items below minimum":"తక్కువగా ఉన్నవి","Bought this month (with GST)":"ఈ నెల కొన్నది (GST తో)","Material":"సామాను","In stock":"స్టాక్‌లో","Avg rate":"సగటు రేటు","Issue to job":"పనికి ఇవ్వండి","low":"తక్కువ","ok":"సరిపోతుంది","empty":"ఖాళీ",
+"No materials yet":"ఇంకా సామాను లేదు","Add the materials you buy: MS pipes, HPL sheets, motor kits, remotes.":"మీరు కొనే సామాను చేర్చండి: MS పైపులు, HPL షీట్లు, మోటార్ కిట్లు, రిమోట్లు.","Recent stock entries":"ఇటీవలి స్టాక్ ఎంట్రీలు","Type":"రకం","Qty":"పరిమాణం","Rate":"రేటు","Job / supplier":"పని / సప్లయర్","bought":"కొన్నది","issued":"ఇచ్చింది","Undo":"రద్దు","Nothing yet":"ఇంకా ఏమీ లేదు","Purchases and job issues show here.":"కొనుగోళ్లు, పనికి ఇచ్చినవి ఇక్కడ కనిపిస్తాయి.",
+"What came in, what went out.":"ఏమి వచ్చింది, ఏమి పోయింది.","Money in":"వచ్చిన డబ్బు","Expenses":"ఖర్చులు","Worker payments":"కార్మికుల చెల్లింపులు","Payments received":"వచ్చిన పేమెంట్లు","Job":"పని","Mode":"విధానం","Amount":"మొత్తం","Delete":"తీసేయండి","No payments yet":"ఇంకా పేమెంట్లు లేవు","Record advances and final payments against each job.":"ప్రతి పనికి అడ్వాన్స్, చివరి పేమెంట్ రాయండి.",
+"Job expense":"పని ఖర్చు","Shop expense":"షాప్ ఖర్చు","Head":"ఖర్చు రకం","Note":"నోట్","shop":"షాప్","No expenses yet":"ఇంకా ఖర్చులు లేవు","Job expenses (transport, crane, food) go on the job. Shop expenses (rent, power, tea) reduce the month's profit.":"పని ఖర్చులు (రవాణా, క్రేన్, భోజనం) ఆ పనిపై పడతాయి. షాప్ ఖర్చులు (అద్దె, కరెంట్, టీ) నెల లాభం తగ్గిస్తాయి.",
+"Paid to workers":"కార్మికులకు ఇచ్చింది","Open salary sheet":"జీతం షీట్ తెరవండి","For month":"నెలకు","Nothing paid yet":"ఇంకా ఏమీ ఇవ్వలేదు","Salary, advances and bonuses appear here.":"జీతం, అడ్వాన్స్, బోనస్ ఇక్కడ కనిపిస్తాయి.","salary":"జీతం","advance":"అడ్వాన్స్","bonus":"బోనస్",
+"Profit, money owed, GST and the real cost of each square foot.":"లాభం, రావాల్సిన డబ్బు, GST, ఒక్కో చదరపు అడుగు అసలు ఖర్చు.","Download (CSV)":"డౌన్‌లోడ్ (CSV)","Sales of jobs handed over (without GST)":"అప్పగించిన పనుల అమ్మకం (GST లేకుండా)","Material, labour and job expenses":"సామాను, కూలీ, పని ఖర్చులు","Profit from jobs":"పనుల నుంచి లాభం",
+"Shop expenses (rent, power, tea…)":"షాప్ ఖర్చులు (అద్దె, కరెంట్, టీ…)","Idle wages (days not on any job)":"ఖాళీ కూలీ (ఏ పనీ లేని రోజులు)","Net profit":"నికర లాభం","GST on invoices (output)":"ఇన్‌వాయిస్‌లపై GST (అవుట్‌పుట్)","GST paid on purchases (input credit)":"కొనుగోళ్లపై కట్టిన GST (ఇన్‌పుట్ క్రెడిట్)","GST to pay":"కట్టాల్సిన GST",
+"For GSTR-1 and GSTR-3B. Check with your auditor before filing.":"GSTR-1, GSTR-3B కోసం. ఫైల్ చేసే ముందు ఆడిటర్‌తో చెక్ చేయించండి.","Total wages earned":"మొత్తం సంపాదించిన కూలీ","Charged to jobs":"పనులకు వేసింది","Idle (shop work, waiting)":"ఖాళీ (షాప్ పని, ఎదురుచూపు)","Profit by job":"పని వారీ లాభం","All jobs, live":"అన్ని పనులు, లైవ్","Labour":"కూలీ","Margin":"మార్జిన్",
+"Job profit shows up as soon as a quote is accepted.":"కొటేషన్ ఒప్పుకోగానే పని లాభం కనిపిస్తుంది.","Money to collect":"రావాల్సిన డబ్బు","Remind":"గుర్తు చేయండి","Nobody owes you":"ఎవరూ బాకీ లేరు","Balances appear once installation starts.":"ఫిట్టింగ్ మొదలయ్యాక బాకీలు కనిపిస్తాయి.","Real cost per sq ft":"చదరపు అడుగు అసలు ఖర్చు","Area":"విస్తీర్ణం","Cost / sq ft":"ఖర్చు / చ.అ.","Price / sq ft":"ధర / చ.అ.",
+"Includes motor and installation. Use it to check your selling rate.":"మోటార్, ఫిట్టింగ్ కలిపి. మీ అమ్మకం రేటు చెక్ చేయడానికి వాడండి.","No finished jobs yet":"ఇంకా పూర్తైన పనులు లేవు","After a few handovers this shows what a square foot really costs you.":"కొన్ని పనులు పూర్తయ్యాక, చదరపు అడుగుకు అసలు ఖర్చు ఇక్కడ కనిపిస్తుంది.",
+"Your business details and rates. Every rate here is a starting guess, so change it to your real number.":"మీ వ్యాపార వివరాలు, రేట్లు. ఇక్కడ రేట్లు అంచనా మాత్రమే, మీ అసలు రేట్లకు మార్చండి.","Save settings":"సెట్టింగ్స్ సేవ్ చేయండి","Business details":"వ్యాపార వివరాలు","Printed on quotes and invoices":"కొటేషన్లు, ఇన్‌వాయిస్‌లపై వస్తుంది",
+"Business name":"వ్యాపారం పేరు","Tagline":"ట్యాగ్‌లైన్","Phone / WhatsApp":"ఫోన్ / WhatsApp","Website":"వెబ్‌సైట్","Address":"చిరునామా","GSTIN (leave empty if not registered)":"GSTIN (రిజిస్టర్ కాకపోతే ఖాళీగా ఉంచండి)","UPI ID":"UPI ID","Bank account (name, number, IFSC)":"బ్యాంక్ ఖాతా (పేరు, నంబర్, IFSC)","Terms on quotes":"కొటేషన్ షరతులు",
+"Numbers and rates":"నంబర్లు, రేట్లు","Quote number prefix":"కొటేషన్ నంబర్ ముందు భాగం","Invoice number prefix":"ఇన్‌వాయిస్ నంబర్ ముందు భాగం","GST %":"GST %","Quote valid for (days)":"కొటేషన్ చెల్లుబాటు (రోజులు)","Transport rate (₹ per km)":"రవాణా రేటు (కి.మీ.కు ₹)","Default installation charge (₹)":"ఫిట్టింగ్ చార్జ్ (₹)","Overtime multiplier":"ఓవర్‌టైమ్ రెట్లు",
+"Working days for a monthly worker":"నెల జీతం వారికి పని రోజులు","PF % (only for workers marked PF/ESI)":"PF % (PF/ESI ఉన్నవారికి మాత్రమే)","ESI % (employee share)":"ESI % (కార్మికుడి వాటా)","Warranty (months)":"వారంటీ (నెలలు)","Price list":"ధరల పట్టిక","Add item":"ఐటమ్ చేర్చండి","Item":"ఐటమ్","Unit":"యూనిట్","Rate (₹)":"రేటు (₹)","HSN":"HSN","Remove":"తీసేయండి","Item name":"ఐటమ్ పేరు",
+"sq ft":"చ.అ.","running ft":"రన్నింగ్ అడుగులు","set":"సెట్","piece":"పీస్","Backup":"బ్యాకప్","Download backup":"బ్యాకప్ డౌన్‌లోడ్","Restore from backup":"బ్యాకప్ నుంచి తిరిగి తెచ్చుకోండి","Books are saved in this browser only. Take a backup every week.":"లెక్కలు ఈ బ్రౌజర్‌లో మాత్రమే ఉంటాయి. ప్రతి వారం బ్యాకప్ తీసుకోండి.","Books are stored online and shared with everyone you give edit access.":"లెక్కలు ఆన్‌లైన్‌లో ఉంటాయి, మీరు అనుమతి ఇచ్చినవారితో షేర్ అవుతాయి.",
+"The backup file holds every quote, job, worker, payment and stock entry. Restoring adds them back; entries with the same id are replaced.":"బ్యాకప్ ఫైల్‌లో అన్ని కొటేషన్లు, పనులు, కార్మికులు, పేమెంట్లు, స్టాక్ ఉంటాయి. రిస్టోర్ చేస్తే అవన్నీ తిరిగి వస్తాయి.",
+"New quote ":"కొత్త కొటేషన్","Number is given when you save":"సేవ్ చేసినప్పుడు నంబర్ వస్తుంది","+ New customer":"+ కొత్త కస్టమర్","Customer name":"కస్టమర్ పేరు","Town / address":"ఊరు / చిరునామా","Distance from Bhimavaram (km)":"భీమవరం నుంచి దూరం (కి.మీ.)","Site / notes for this quote":"సైట్ / ఈ కొటేషన్ నోట్స్","Items":"ఐటమ్స్",
+"Width ft":"వెడల్పు అడుగులు","Length ft":"పొడవు అడుగులు","Height ft":"ఎత్తు అడుగులు","in":"అం.","Nos":"సంఖ్య","Other (type below)":"ఇతర (కింద టైప్ చేయండి)","Remove item":"ఐటమ్ తీసేయండి","Distance one way (km)":"ఒక వైపు దూరం (కి.మీ.)","Trips":"ట్రిప్పులు","Transport ₹ per km":"రవాణా కి.మీ.కు ₹","Installation ₹":"ఫిట్టింగ్ ₹","Discount ₹":"డిస్కౌంట్ ₹",
+"Customer outside Andhra Pradesh (IGST)":"ఆంధ్రప్రదేశ్ బయటి కస్టమర్ (IGST)","Transport":"రవాణా","Discount":"డిస్కౌంట్","Taxable value":"పన్ను విధించే విలువ","Round off":"రౌండ్ ఆఫ్","Grand total":"మొత్తం చెల్లించాల్సింది","Quote status":"కొటేషన్ స్థితి","Customer accepted":"కస్టమర్ ఒప్పుకున్నారు","Open job":"పని తెరవండి","Save":"సేవ్","Close":"మూసేయండి",
+"e.g. Ramesh Varma":"ఉదా. రమేష్ వర్మ","10-digit mobile":"10 అంకెల మొబైల్","e.g. Tanuku":"ఉదా. తణుకు","e.g. Main gate, front compound, east facing":"ఉదా. మెయిన్ గేట్, ముందు కాంపౌండ్, తూర్పు ముఖం",
+"Value (without GST)":"విలువ (GST లేకుండా)","Balance to collect":"రావాల్సిన బాకీ","Site address":"సైట్ చిరునామా","Target date":"పూర్తి చేయాల్సిన తేదీ","Handed over":"అప్పగించిన తేదీ","Warranty till":"వారంటీ వరకు","Notes":"నోట్స్","Payments":"పేమెంట్లు","No payment yet. Record the advance.":"ఇంకా పేమెంట్ లేదు. అడ్వాన్స్ రాయండి.",
+"Material used":"వాడిన సామాను","Issue material":"సామాను ఇవ్వండి","Issue steel, sheets and motor from stock to this job.":"స్టాక్ నుంచి స్టీల్, షీట్లు, మోటార్ ఈ పనికి ఇవ్వండి.","When you mark attendance, pick this job for the workers on it.":"హాజరు వేసేటప్పుడు, ఈ పనిలో ఉన్న కార్మికులకు ఈ పని ఎంచుకోండి.","Job expenses":"పని ఖర్చులు","Add expense":"ఖర్చు చేర్చండి","Transport, crane, food, outside electrician.":"రవాణా, క్రేన్, భోజనం, బయటి ఎలక్ట్రీషియన్.",
+"Delete job":"పని తీసేయండి","Quote":"కొటేషన్","Make GST invoice":"GST ఇన్‌వాయిస్ చేయండి","Cancel":"రద్దు","Tap again to delete":"తీసేయడానికి మళ్లీ నొక్కండి",
+"Add material ":"సామాను చేర్చండి","Edit material":"సామాను మార్చండి","Edit worker":"కార్మికుడిని మార్చండి","Paid":"ఇచ్చింది","Daily wage":"రోజు కూలీ","Monthly salary":"నెల జీతం","Wage (₹ per day or per month)":"కూలీ (రోజుకు లేదా నెలకు ₹)","Joined on":"చేరిన తేదీ","Deduct PF and ESI":"PF, ESI కట్ చేయండి","Still working here":"ఇంకా ఇక్కడ పని చేస్తున్నారు",
+"Opening stock":"ప్రారంభ స్టాక్","Alert below":"ఇంతకంటే తగ్గితే హెచ్చరిక","Usual supplier":"సాధారణ సప్లయర్","Buying rate (₹ per unit)":"కొనుగోలు రేటు (యూనిట్‌కు ₹)","e.g. MS pipe 40×40":"ఉదా. MS పైపు 40×40","kg, sheet, piece, litre, ft":"కేజీ, షీట్, పీస్, లీటర్, అడుగు",
+"Buy material":"సామాను కొనండి","Quantity":"పరిమాణం","Rate per unit, before GST (₹)":"యూనిట్ రేటు, GST ముందు (₹)","GST % on bill":"బిల్లుపై GST %","Supplier":"సప్లయర్","Bill no.":"బిల్ నం.","Issue material to a job":"పనికి సామాను ఇవ్వండి",
+"Amount (₹)":"మొత్తం (₹)","Part payment":"కొంత పేమెంట్","Final payment":"చివరి పేమెంట్","Cash":"నగదు","UPI":"UPI","Bank transfer":"బ్యాంక్ ట్రాన్స్‌ఫర్","Cheque":"చెక్కు","Paid by":"ఎలా ఇచ్చారు",
+"Crane / loader":"క్రేన్ / లోడర్","Food & stay":"భోజనం & బస","Outside electrician":"బయటి ఎలక్ట్రీషియన్","Civil work":"సివిల్ పని","Other job cost":"ఇతర పని ఖర్చు","Rent":"అద్దె","Electricity":"కరెంట్","Phone & internet":"ఫోన్ & ఇంటర్నెట్","Shop fuel":"షాప్ పెట్రోల్","Ads & printing":"ప్రకటనలు & ప్రింటింగ్","Tools":"పనిముట్లు","Repairs":"రిపేర్లు","Tea & snacks":"టీ & స్నాక్స్","Bank charges":"బ్యాంక్ చార్జీలు","Other":"ఇతర",
+"Advance (cut from salary)":"అడ్వాన్స్ (జీతంలో కట్)","Bonus (added to salary)":"బోనస్ (జీతంలో కలుపు)","Low stock":"స్టాక్ తక్కువ","Quote waiting":"కొటేషన్ పెండింగ్",
+"Quote saved":"కొటేషన్ సేవ్ అయింది","Job saved":"పని సేవ్ అయింది","Worker saved":"కార్మికుడు సేవ్ అయ్యాడు","Material saved":"సామాను సేవ్ అయింది","Stock added":"స్టాక్ కలిపారు","Issued to job":"పనికి ఇచ్చారు","Expense saved":"ఖర్చు సేవ్ అయింది","Saved":"సేవ్ అయింది","Settings saved":"సెట్టింగ్స్ సేవ్ అయ్యాయి","Salary payment saved":"జీతం సేవ్ అయింది","PDF ready":"PDF సిద్ధం","PDF saved":"PDF సేవ్ అయింది","Quote deleted":"కొటేషన్ తీసేశారు",
+"Type the amount.":"మొత్తం టైప్ చేయండి.","Type the name.":"పేరు టైప్ చేయండి.","Type the wage.":"కూలీ టైప్ చేయండి.","Type the quantity.":"పరిమాణం టైప్ చేయండి.","Type the customer name first.":"ముందు కస్టమర్ పేరు టైప్ చేయండి.","Make a job first.":"ముందు ఒక పని చేయండి.","Add a material first.":"ముందు సామాను చేర్చండి.",
+"Job created. Record the advance payment next.":"పని తయారైంది. తర్వాత అడ్వాన్స్ రాయండి.","You can only view these books.":"మీరు ఈ లెక్కలు చూడగలరు మాత్రమే.","Opening your books…":"మీ లెక్కలు తెరుస్తోంది…","Loading quotes, jobs, workers and stock.":"కొటేషన్లు, పనులు, కార్మికులు, స్టాక్ లోడ్ అవుతున్నాయి.",
+"Revanth Autozone":"రేవంత్ ఆటోజోన్","Total ":"మొత్తం","day":"రోజు","days":"రోజులు","month":"నెల","Pay salary":"జీతం ఇవ్వండి","Advance or bonus":"అడ్వాన్స్ లేదా బోనస్","Record payment ":"పేమెంట్ రాయండి"
+};
+const TE_RULES=[
+ [/^(.+?) (\d+)$/,(m,a,n)=>TE[a]?TE[a]+' '+n:null],
+ [/^(Profit|GST|Wages) for (.+)$/,(m,a,b)=>({Profit:'లాభం',GST:'GST',Wages:'కూలీ'})[a]+' — '+b],
+ [/^Received (₹[\d,]+) of (₹[\d,]+)$/,(m,a,b)=>`${b} లో ${a} వచ్చింది`],
+ [/^of (₹[\d,]+) with GST$/,(m,a)=>`GST తో ${a} లో`],
+ [/^(\d+) sq ft$/,(m,a)=>`${a} చ.అ.`],
+ [/^(\d+) payments?$/,(m,a)=>`${a} పేమెంట్లు`],
+ [/^(\d+) customers?$/,(m,a)=>`${a} కస్టమర్లు`],
+ [/^(\d+) workers?$/,(m,a)=>`${a} కార్మికులు`],
+ [/^(\d+(?:\.5)?) days?$/,(m,a)=>`${a} రోజులు`],
+ [/^stock worth (₹[\d,]+)$/,(m,a)=>`స్టాక్ విలువ ${a}`],
+ [/^(.+) owes (₹[\d,]+)$/,(m,a,b)=>`${a} బాకీ ${b}`],
+ [/^(\d+) of (\d+) workers marked today$/,(m,a,b)=>`ఈరోజు ${b} లో ${a} మందికి హాజరు వేశారు`],
+ [/^(\d+) (P|H|A)$/,(m,a,b)=>`${a} ${b}`],
+ [/^(\d+) jobs? handed over this month\. GST is not counted as income\.$/,(m,a)=>`ఈ నెల ${a} పనులు అప్పగించారు. GST ఆదాయంగా లెక్కించలేదు.`],
+ [/^In (₹[\d,]+)$/,(m,a)=>`వచ్చింది ${a}`],
+ [/^Out (₹[\d,]+) \(materials (₹[\d,]+), job costs (₹[\d,]+), shop (₹[\d,]+), wages (₹[\d,]+)\)$/,(m,a,b,c,d,e)=>`పోయింది ${a} (సామాను ${b}, పని ఖర్చులు ${c}, షాప్ ${d}, జీతాలు ${e})`],
+ [/^(Material|Labour|Expenses) (₹[\d,]+)$/,(m,a,b)=>TE[a]+' '+b],
+ [/^Dated (.+) · valid till (.+)$/,(m,a,b)=>`తేదీ ${a} · ${b} వరకు చెల్లుతుంది`],
+ [/^(\d+)% margin$/,(m,a)=>`${a}% మార్జిన్`],
+ [/^Pay salary · (.+)$/,(m,a)=>`జీతం ఇవ్వండి · ${a}`],
+ [/^Advance or bonus · (.+)$/,(m,a)=>`అడ్వాన్స్ లేదా బోనస్ · ${a}`],
+ [/^Job for (.+)$/,(m,a)=>`${a} పని`],
+ [/^Invoice (\S+) PDF$/,(m,a)=>`ఇన్‌వాయిస్ ${a} PDF`],
+ [/^Invoice (\S+) made$/,(m,a)=>`ఇన్‌వాయిస్ ${a} తయారైంది`],
+ [/^Payment of (₹[\d,]+) saved$/,(m,a)=>`${a} పేమెంట్ సేవ్ అయింది`],
+ [/^Rate ₹\/(.+)$/,(m,a)=>`రేటు ₹/${TE[a]||a}`],
+ [/^Only (.+) in stock\.$/,(m,a)=>`స్టాక్‌లో ${a} మాత్రమే ఉంది.`],
+ [/^Restored (\d+) entries$/,(m,a)=>`${a} ఎంట్రీలు తిరిగి వచ్చాయి`],
+ [/^(.+): net (₹[\d,]+), paid (₹[\d,]+)$/,(m,a,b,c)=>`${a}: చేతికి ${b}, ఇచ్చింది ${c}`],
+ [/^min (.+)$/,(m,a)=>`కనీసం ${a}`],
+ [/^paid (\d+(?:\.\d+)?)$/,(m,a)=>`జీతం రోజులు ${a}`],
+ [/^(.+) · (daily|monthly)$/,(m,a,b)=>`${TE[a]||a} · ${TE[b]}`],
+ [/^(.+) · (₹[\d,]+)\/(day|month)$/,(m,a,b,c)=>`${TE[a]||a} · ${b}/${TE[c]}`],
+ [/^(₹[\d,]+) \/ (day|month)$/,(m,a,b)=>`${a} / ${TE[b]}`],
+ [/^(.+) · (.+)$/,(m,a,b)=>(TE[a]||TE[b])?`${TE[a]||a} · ${TE[b]||b}`:null],
+];
+function teText(s){if(TE[s])return TE[s];for(const [re,f] of TE_RULES){const m=s.match(re);if(m){const r=f(...m);if(r)return r}}return null}
+
+let LANG='en';try{LANG=localStorage.getItem('rb-lang')==='te'?'te':'en'}catch(e){}
+const ORIG=new WeakMap(),AORIG=new WeakMap();
+function trNode(root){
+  if(LANG!=='te'||!root)return;
+  if(root.nodeType===3){trText(root);return}
+  if(root.nodeType!==1||root.closest&&root.closest('script,style'))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const list=[];while(n=w.nextNode())list.push(n);list.forEach(trText);
+  const els=[root,...root.querySelectorAll('[placeholder],[aria-label]')];
+  els.forEach(e=>{if(!e.getAttribute)return;['placeholder','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(!v)return;const t=teText(v.trim());if(t){const o=AORIG.get(e)||{};if(!(a in o))o[a]=v;AORIG.set(e,o);e.setAttribute(a,t)}})});
+}
+function trText(n){const p=n.parentElement;if(!p||p.closest('script,style,[data-raw]'))return;const raw=n.nodeValue;const s=raw.trim();if(!s||!/[A-Za-z]/.test(s))return;const t=teText(s);if(t){ORIG.set(n,raw);n.nodeValue=raw.replace(s,t)}}
+function untranslate(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const o=ORIG.get(n);if(o!=null)n.nodeValue=o}document.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{const o=AORIG.get(e);if(o)Object.entries(o).forEach(([a,v])=>e.setAttribute(a,v))})}
+new MutationObserver(ms=>{if(LANG!=='te')return;ms.forEach(m=>m.addedNodes.forEach(trNode))}).observe(document.documentElement,{childList:true,subtree:true});
+function setLang(l){LANG=l;try{localStorage.setItem('rb-lang',l)}catch(e){}document.documentElement.lang=l==='te'?'te':'en';if(l==='te'){trNode(document.body)}else untranslate();render()}
+
 /* ---------- basics ---------- */
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -203,7 +317,7 @@ const thisMonth=()=>today().slice(0,7);
 const addDays=(iso,n)=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const addMonths=(iso,n)=>{const d=new Date(iso+'T00:00:00');d.setMonth(d.getMonth()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const dshow=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-');return `${d}-${m}-${y}`};
-const mname=ym=>{const [y,m]=ym.split('-');return new Date(+y,+m-1,1).toLocaleString('en-IN',{month:'long',year:'numeric'})};
+const mname=ym=>{const [y,m]=ym.split('-');return new Date(+y,+m-1,1).toLocaleString(LANG==='te'?'te-IN':'en-IN',{month:'long',year:'numeric'})};
 const fyOf=iso=>{const y=+iso.slice(0,4),m=+iso.slice(5,7);const s=m>=4?y:y-1;return pad(s%100)+'-'+pad((s+1)%100)};
 const ftv=(f,i)=>num(f)+num(i)/12;
 const sum=(a,f)=>a.reduce((s,x)=>s+(f?f(x):x),0);
@@ -365,7 +479,8 @@ window.addEventListener('hashchange',route);
 
 function render(){
   const xtra=['stock','money','reports','settings'];
-  $('#nav').innerHTML=NAV.map(([k,en,te])=>`<a href="#${k}" class="${UI.view===k?'on':''} ${xtra.includes(k)?'xtra':''}">${en}<small>${te}</small></a>`).join('')+`<a href="#" class="more ${xtra.includes(UI.view)?'on':''}" data-act="more">More<small>ఇంకా</small></a>`;
+  $('#nav').innerHTML=NAV.map(([k,en])=>`<a href="#${k}" class="${UI.view===k?'on':''} ${xtra.includes(k)?'xtra':''}">${en}</a>`).join('')+`<a href="#" class="more ${xtra.includes(UI.view)?'on':''}" data-act="more">More</a>`;
+  document.querySelectorAll('[data-act=lang]').forEach(b=>b.classList.toggle('on',b.dataset.v===LANG));
   if(!ready)return;
   const v=VIEWS[UI.view]||VIEWS.home;
   const sc=window.scrollY;
@@ -373,7 +488,7 @@ function render(){
   window.scrollTo(0,sc);
   if(UI.modal&&UI.modal.refresh)UI.modal.refresh();
 }
-function head(title,te,sub,actions){return `<div class="top"><div><h1>${title}<small>${te}</small></h1>${sub?`<p class="sub">${sub}</p>`:''}</div><div class="row">${actions||''}</div></div>`}
+function head(title,te,sub,actions){return `<div class="top"><div><h1>${title}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div><div class="row">${actions||''}</div></div>`}
 function chipFor(s){const m={draft:'',sent:'info',accepted:'good',lost:'bad',survey:'info',fabrication:'warn',painting:'warn',installation:'acc',done:'good',service:'info'};return `<span class="chip ${m[s]||''}">${esc(s)}</span>`}
 function custName(id){return (S.customers[id]||{}).name||'—'}
 function empty(t,s){return `<div class="empty"><b>${t}</b>${s}</div>`}
@@ -388,7 +503,7 @@ VIEWS.home=()=>{
   const att=S.attendance[today()];const marked=att?Object.keys(att.marks||{}).length:0;const nW=vals('workers').filter(w=>w.active!==false).length;
   const pendingQ=vals('quotes').filter(q=>q.status==='sent').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const max=Math.max(pl.received,pl.spent,1);
-  return head('Today','ఈరోజు',`${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`,`<button class="btn" data-act="newQuote">New quote</button><a class="btn pri" href="#workers">Mark attendance</a>`)+
+  return head('Today','ఈరోజు',`${new Date().toLocaleDateString(LANG==='te'?'te-IN':'en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`,`<button class="btn" data-act="newQuote">New quote</button><a class="btn pri" href="#workers">Mark attendance</a>`)+
   `<div class="kpis">
     <div><span class="l">Received this month</span><span class="v pos">${inr(pl.received)}</span><span class="s">${(n=>n+(n===1?' payment':' payments'))(vals('payments').filter(x=>(x.date||'').startsWith(ym)).length)}</span></div>
     <div><span class="l">Spent this month</span><span class="v">${inr(pl.spent)}</span><span class="s">materials, jobs, shop, wages</span></div>
@@ -786,7 +901,8 @@ const ACT={
   delMove:(d,b)=>arm(b,()=>{const x=S.moves[d.id];const mm=S.materials[x.materialId];if(mm){const m2={...mm};m2.qty=num(m2.qty)+(x.type==='in'?-num(x.qty):num(x.qty));put('materials',x.materialId,m2)}del('moves',d.id)}),
   delRow:(d,b)=>arm(b,()=>del(d.col,d.id)),
   saveSettings:()=>{const s=set();const o={...s};Object.keys(DEF).forEach(k=>{const e=$('#s_'+k);if(e)o[k]=typeof DEF[k]==='number'?num(e.value):e.value});o.products=readProducts();saveSettings(o);toast('Settings saved')},
-  more:()=>{openModal(`<div class="sh"><h2>More</h2><button class="btn ghost" data-act="close" aria-label="Close">✕</button></div><div class="sb"><div class="morelist">${NAV.slice(4).map(([k,en,te])=>`<a href="#${k}">${en}<small>${te}</small></a>`).join('')}</div></div>`,'narrow')},
+  lang:d=>setLang(d.v),
+  more:()=>{openModal(`<div class="sh"><h2>More</h2><button class="btn ghost" data-act="close" aria-label="Close">✕</button></div><div class="sb"><div class="morelist">${NAV.slice(4).map(([k,en])=>`<a href="#${k}">${en}</a>`).join('')}</div></div>`,'narrow')},
   backup:async()=>{const d={app:'revanth-books',version:1,saved:new Date().toISOString(),settings:S.settings};COLS.forEach(c=>d[c]=S[c]);const txt=JSON.stringify(d,null,1);const name=`revanth-books-backup-${today()}.json`;if(!inClaude()){plainSave(txt,name,'application/json');return}try{const dl=await window.claude.use('downloads');if(!dl)return toast('Saving files is not available in this view.');await dl.save({filename:name,data:txt})}catch(e){if(e&&e.code!=='declined')toast('Could not save the backup.')}},
   addProduct:()=>{const s=set();const p=readProducts();p.push({id:uid(),name:'New item',unit:'pc',rate:0,hsn:''});saveSettings({...s,products:p})},
   delProduct:(d,b)=>arm(b,()=>{const s=set();const p=readProducts();p.splice(+d.i,1);saveSettings({...s,products:p})}),
@@ -815,7 +931,7 @@ document.addEventListener('change',e=>{const el=e.target;
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.modal)closeModal()});
 
-route();initStore();
+route();initStore();if(LANG==='te')setLang('te');
 </script>
 
 </body></html>

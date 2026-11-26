@@ -6,6 +6,7 @@ Business books for Revanth Autozone (automatic gates, Bhimavaram): quotes, jobs,
 - **Jobs:** an accepted quote becomes a job with live cost, profit and balance; one tap makes the GST invoice.
 - **Workers:** daily attendance (P / H / A / L) tagged to the job, overtime, advances, monthly salary sheet.
 - **Stock:** purchases at average rate, issue to jobs, low-stock alerts.
+- **English or Telugu:** switch the whole app with the English / తెలుగు button (PDFs stay in English).
 - **Money and reports:** payments, job and shop expenses, monthly profit, GST to pay, money to collect, real cost per sq ft.
 
 On this site everything is saved in this browser only. Use **Settings → Download backup** every week, and **Restore from backup** on a new phone.
