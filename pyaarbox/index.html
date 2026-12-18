@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyaarBox Gift Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Noto+Sans+Telugu:wght@600&display=swap">
+<style>
+/* VOICE: warm, proud, gift-shop festive — a Telugu family's love, said out loud
+   IDEA: the ruby PyaarBox gift box itself — every section is a layer you unwrap
+   PICTURE: the illustrated hero of lamp, frame and Pyaar Jar on ruby, then the products
+   COLOUR and TYPE: ruby #8C1D40 dominant, marigold #E3A93C accent, cream ground; Fraunces + DM Sans, Caveat notes, Noto Sans Telugu
+   LAYOUT: full-bleed ruby hero, cream bands, a working catalog with filters, bag and WhatsApp checkout */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8F1,#1B0A10);--ink:light-dark(#2A1418,#FBEDE4);--mute:light-dark(#6E5A5E,#C9B2AE);--card:light-dark(#FFFFFF,#2A131A);--sand:light-dark(#EFE4D6,#251015);--line:light-dark(#E2D3C6,#43262D);--rose:light-dark(#F6D6D9,#3A1822);--ruby:#8C1D40;--rubyd:#6B1230;--deep:#4A0C21;--gold:#E3A93C;--wa:#1F8F4E;--chip:light-dark(#FFFFFF,#2A131A);--rtxt:light-dark(#8C1D40,#F2A3B8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+button,input,textarea,select{font:inherit}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(48px,7vw,88px)}
+.te{font-family:'Noto Sans Telugu','DM Sans',sans-serif}
+.over{font-size:13px;font-weight:700;color:var(--rtxt);margin:0 0 8px}
+.h2{font-size:clamp(30px,4vw,46px)}
+.lead{color:var(--mute);margin:10px 0 0;max-width:60ch}
+.ann{background:var(--deep);color:#FFF1E6;text-align:center;font-size:13px;padding:9px 16px}
+.ann a{color:var(--gold)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;min-height:68px}
+.logo img{height:36px;width:auto}.lg-d{display:none}
+:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:block}}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{white-space:nowrap;text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--sand)}
+.bagbtn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ruby);color:#fff;font-weight:700;cursor:pointer}
+.bagbtn b{background:var(--gold);color:#2A1418;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px}
+.bump{animation:bump .35s ease}@keyframes bump{50%{transform:scale(1.12)}}
+@media(max-width:860px){nav a:not(.keep){display:none}.hd{gap:8px}.logo img{height:30px}.bagbtn{padding:0 12px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .15s,background-color .2s}
+.btn:active{transform:scale(.97)}
+.gold{background:var(--gold);color:#2A1418}.gold:hover{background:#EDB955}
+.line{border-color:rgba(255,241,230,.75);color:#FFF1E6;background:transparent}.line:hover{background:rgba(255,241,230,.12)}
+.ruby{background:var(--ruby);color:#fff}.ruby:hover{background:var(--rubyd)}
+.wa{background:var(--wa);color:#fff}.wa:hover{background:#18763F}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{position:relative;isolation:isolate;background:radial-gradient(120% 140% at 0 0,#A3244D,var(--ruby) 45%,var(--rubyd));color:#FFF1E6;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%;z-index:-1}
+.hero .wrap{min-height:clamp(520px,44vw,640px);display:flex;flex-direction:column;justify-content:center;padding-block:64px}
+.hero .wrap>*{max-width:540px}
+.hero .te{color:var(--gold);font-size:18px;margin:0 0 12px}
+.hero h1{font-size:clamp(44px,6vw,76px);line-height:1.02;color:#fff}
+.hero h1 em{color:var(--gold);font-weight:500}
+.hero p.sub{font-size:18px;color:rgba(255,241,230,.9);margin:18px 0 28px;max-width:470px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:28px 0 0;font-size:14px}
+.chips li::before{content:"✓";color:var(--gold);font-weight:700;margin-inline-end:7px}
+@media(max-width:600px){.hero{display:flex;flex-direction:column}.hero>img{position:relative;height:260px;order:2;object-position:92% 50%;z-index:0}.hero .wrap{min-height:0;padding-block:40px 20px}.ctas .btn{flex:1 1 auto}}
+.trust{background:var(--sand);border-bottom:1px solid var(--line)}
+.trust ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0 auto;padding-block:22px}
+.trust li{display:flex;gap:12px;align-items:center}
+.trust i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;color:var(--rtxt)}
+.trust i svg{width:20px;height:20px}
+.trust b{display:block;font-size:14px}.trust small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.center{text-align:center;margin-inline:auto}
+.occ{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:30px 0 0}
+.occ button{width:100%;border:0;cursor:pointer;color:#2A1418;background:var(--t);border-radius:22px;padding:14px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .2s,box-shadow .2s}
+.occ button:hover{transform:translateY(-4px);box-shadow:0 18px 30px -22px rgba(74,12,33,.6)}
+.occ img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--card);margin-bottom:8px}
+.occ b{font-family:'Fraunces',serif;font-size:17px;line-height:1.2}.occ small{color:#6E5A5E;font-size:13px}
+@media(max-width:900px){.occ{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.occ b{font-size:15px}}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.lnk{font-weight:700;color:var(--rtxt);text-decoration:none;border-bottom:2px solid var(--gold);padding-block:10px 2px;background:none;border-top:0;border-inline:0;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px;list-style:none;padding:0;margin:0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}}
+.card{display:flex;flex-direction:column;gap:4px}
+.card .im{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--sand);aspect-ratio:1}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .im img{transform:scale(1.04)}
+.badge{position:absolute;top:10px;left:10px;background:var(--ruby);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.card h3{font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;line-height:1.35;margin-top:8px}
+.price{font-weight:700;color:var(--rtxt);white-space:nowrap}.price s{color:var(--mute);font-weight:400;margin-inline-start:6px}
+.card .add{margin-top:6px;align-self:flex-start;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ruby);background:transparent;color:var(--rtxt);font-weight:700;cursor:pointer}
+.card .add:hover{background:var(--ruby);color:#fff}
+.how{background:var(--card);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:30px 0 0}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:24px 22px}
+.steps span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ruby);color:#fff;font:600 19px 'Fraunces',serif;box-shadow:0 0 0 5px var(--rose);margin-bottom:14px}
+.steps h3{font-size:20px;margin-bottom:6px}.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.steps li{padding:18px 14px}}
+.mid{position:relative;isolation:isolate;background:var(--deep);color:rgba(255,241,230,.9);overflow:hidden}
+.mid::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 68%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 14%,#F7D58E 50%,transparent 51%),radial-gradient(1px 1px at 8% 82%,#fff 50%,transparent 51%),radial-gradient(90% 120% at 100% 0,rgba(227,169,60,.22),transparent 60%)}
+.mid .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.mid .clock{font:500 clamp(64px,8vw,104px)/1 'Fraunces',serif;color:var(--gold);margin:0 0 8px}
+.mid h2{color:#fff}.mid p{font-size:17px}
+.mid ul{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:8px}
+.mid li::before{content:"✓";color:var(--gold);font-weight:700;margin-inline-end:10px}
+.mid figure{margin:0;position:relative}.mid figure img{border-radius:28px;box-shadow:0 30px 60px -30px #000}
+.mid figcaption{position:absolute;left:18px;bottom:18px;background:#FFF8F1;color:#2A1418;border-radius:16px;padding:10px 16px;font-size:14px}
+.mid figcaption b{display:block;font:600 20px 'Fraunces',serif;color:var(--ruby)}
+@media(max-width:860px){.mid .wrap{grid-template-columns:1fr;gap:32px}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:18px;scrollbar-width:thin}
+.fchips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-weight:500;cursor:pointer;white-space:nowrap}
+.fchips button[aria-pressed=true]{background:var(--ruby);border-color:var(--ruby);color:#fff}
+.search{flex:1 1 220px;max-width:340px;min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font-size:16px}
+.tools select{min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px}
+.count{color:var(--mute);font-size:14px;margin-inline-start:auto}
+.note{color:var(--mute);font-size:13px;margin:0 0 22px}
+.empty{grid-column:1/-1;text-align:center;padding:40px;border:1.5px dashed var(--line);border-radius:22px;color:var(--mute)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.duo>div{border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.duo h3{font-size:clamp(24px,2.6vw,32px)}.duo p{margin:0 0 10px;color:var(--mute)}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.faq{max-width:760px}.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none}
+.faq summary::after{content:"+";color:var(--rtxt);font-size:22px;font-weight:400}.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 16px;color:var(--mute)}
+footer{background:var(--sand);padding-block:48px 28px;font-size:14px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:36px}
+footer h4{font-size:13px;color:var(--rtxt);margin:0 0 10px}footer ul{list-style:none;padding:0;margin:0}
+footer li a{display:inline-flex;min-height:36px;align-items:center;text-decoration:none}footer p{color:var(--mute);margin:0 0 10px}
+.fine{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.ft{grid-template-columns:1fr 1fr}}
+.float{position:fixed;right:18px;bottom:18px;z-index:15;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.5)}
+.float svg{width:30px;height:30px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:26px;width:min(920px,94vw);max-height:92vh;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(42,10,20,.55);backdrop-filter:blur(3px)}
+.pd{display:grid;grid-template-columns:1fr 1fr}
+.pd>img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.pd .in{padding:28px 26px;overflow:auto;max-height:92vh}
+.pd h2{font-size:clamp(26px,3vw,34px);margin:4px 0 8px}
+.pd .price{font-size:20px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;z-index:2}
+.fld{display:block;margin-top:14px}.fld span{display:block;font-weight:700;font-size:14px;margin-bottom:6px}.fld em{font-style:normal;font-weight:400;color:var(--mute)}
+.fld input,.fld textarea{width:100%;font-size:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:48px}
+.fld textarea{min-height:84px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ruby);box-shadow:0 0 0 3px rgba(140,29,64,.2)}
+.err{color:#C2264B;font-size:13px;margin:6px 0 0;min-height:1em}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;margin-top:16px}
+.qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer}.qty output{min-width:28px;text-align:center;font-weight:700}
+.tip{background:var(--rose);border-radius:14px;padding:12px 14px;font-size:13px;margin-top:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.acts .btn{flex:1 1 180px}
+@media(max-width:700px){.pd{grid-template-columns:1fr}.pd>img{max-height:42vh}}
+#bag{margin-inline-end:0;margin-block:0;height:100vh;max-height:100vh;width:min(440px,100vw);border-radius:26px 0 0 26px}
+.bag{display:flex;flex-direction:column;height:100%}
+.bag header{position:static;background:none;display:flex;align-items:center;justify-content:space-between;padding:20px 22px;backdrop-filter:none}
+.bag ul{list-style:none;margin:0;padding:0 22px;flex:1;overflow:auto}
+.bag li{display:grid;grid-template-columns:72px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bag li img{width:72px;height:72px;border-radius:12px;object-fit:cover}
+.bag li small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.bag .rm{border:0;background:none;color:var(--rtxt);cursor:pointer;min-height:44px;font-weight:700}
+.bag .foot{padding:18px 22px 24px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ann">Free design preview on WhatsApp with every order · <a href="#midnight">Midnight surprises in Vijayawada &amp; Guntur</a></div>
+<header><div class="wrap hd">
+<a class="logo" href="#top" aria-label="PyaarBox home"><img class="lg-l" src="img/logo.png" alt="PyaarBox" width="130" height="36"><img class="lg-d" src="img/logo-light.png" alt="PyaarBox" width="130" height="36"></a>
+<nav aria-label="Main"><a href="#occasions">Occasions</a><a href="#bestsellers">Bestsellers</a><a href="#midnight">Midnight</a><a class="keep" href="#gifts">All gifts</a><a href="#help">Help</a></nav>
+<button class="bagbtn" id="bagBtn" type="button" aria-haspopup="dialog">Gift box <b id="bagCount">0</b></button>
+</div></header>
+<main id="top">
+<section class="hero" aria-labelledby="ht">
+<img src="img/hero.jpg" alt="Personalised name lamp, couple photo frame and Pyaar Jar" width="1800" height="975" fetchpriority="high">
+<div class="wrap">
+<p class="te" lang="te">ప్రేమతో పంపండి</p>
+<h1 id="ht">Gifts that say it <em>for you</em></h1>
+<p class="sub">Personalised gifts with their name, your photos and your words. See a free preview on WhatsApp before we make it. Delivered across Andhra Pradesh.</p>
+<div class="ctas"><a class="btn gold" href="#gifts">Shop all gifts</a><a class="btn line" href="#midnight">Plan a midnight surprise</a></div>
+<ul class="chips"><li>Free WhatsApp preview</li><li>Ruby gift box</li><li>Ships in 2–3 days</li></ul>
+</div>
+</section>
+<section class="trust" aria-label="Why PyaarBox"><ul class="wrap">
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i><span><b>Free design preview</b><small>Approve it on WhatsApp first</small></span></li>
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12.5h18M12 8S10.6 3.5 7.6 3.5a2.2 2.2 0 0 0 0 4.5H12zm0 0s1.4-4.5 4.4-4.5a2.2 2.2 0 0 1 0 4.5H12z"/></svg></i><span><b>Ruby gift box</b><small>With a handwritten note</small></span></li>
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 6.5h11v10h-11zM13.5 9.5h4l3 3.2v3.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><span><b>Ships in 2–3 days</b><small>Across Andhra Pradesh</small></span></li>
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i><span><b>Midnight delivery</b><small>Vijayawada &amp; Guntur</small></span></li>
+</ul></section>
+<section class="band" id="occasions" aria-labelledby="ot"><div class="wrap">
+<div class="center"><p class="over">Shop by occasion</p><h2 class="h2" id="ot">Who are you celebrating?</h2></div>
+<ul class="occ" id="occ"></ul>
+</div></section>
+<section class="band" id="bestsellers" aria-labelledby="bt" style="padding-top:0"><div class="wrap">
+<div class="row"><div><p class="over">Loved across Andhra</p><h2 class="h2" id="bt">Bestsellers</h2></div><a class="lnk" href="#gifts">See all gifts</a></div>
+<ul class="grid" id="best"></ul>
+</div></section>
+<section class="band how" aria-labelledby="hw"><div class="wrap">
+<div class="center"><p class="over">How it works</p><h2 class="h2" id="hw">Personal, without the stress</h2></div>
+<ol class="steps">
+<li><span>1</span><h3>Pick a gift</h3><p>Lamps, frames, star maps, jars and hampers, all made to order.</p></li>
+<li><span>2</span><h3>Add your story</h3><p>Type the names, date and message. Send photos on WhatsApp.</p></li>
+<li><span>3</span><h3>Approve the preview</h3><p>We send a design preview on WhatsApp. Change anything you like.</p></li>
+<li><span>4</span><h3>We pack and deliver</h3><p>Made, checked and packed in our ruby box with a handwritten note.</p></li>
+</ol>
+</div></section>
+<section class="band mid" id="midnight" aria-labelledby="mt"><div class="wrap">
+<div>
+<p class="over" style="color:var(--gold)">Only in Vijayawada &amp; Guntur</p>
+<p class="clock" aria-hidden="true">12:00</p>
+<h2 class="h2" id="mt">At their door at midnight.</h2>
+<p>Cake, a personalised gift and balloons, delivered right at 12 on the date you choose. The birthday surprise they will talk about all year.</p>
+<ul><li>Delivered between 11:45 pm and 12:15 am</li><li>Personalised gift with their name and photo</li><li>Book at least 24 hours ahead</li></ul>
+<button class="btn gold" type="button" data-open="midnight-surprise-box">Plan a midnight surprise</button>
+</div>
+<figure><img src="img/midnight-surprise-box.jpg" alt="Midnight Surprise Box with cake and balloons" width="800" height="800" loading="lazy"><figcaption><b>₹1,999</b>Midnight Surprise Box</figcaption></figure>
+</div></section>
+<section class="band" id="gifts" aria-labelledby="gt"><div class="wrap">
+<div class="row"><div><p class="over">The full collection</p><h2 class="h2" id="gt">All gifts</h2></div></div>
+<div class="tools">
+<label class="sr" for="q" style="position:absolute;left:-9999px">Search gifts</label>
+<input class="search" id="q" type="search" placeholder="Search lamps, mugs, hampers…" autocomplete="off">
+<label for="sort" style="position:absolute;left:-9999px">Sort</label>
+<select id="sort"><option value="pop">Most loved</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+<span class="count" id="count" aria-live="polite"></span>
+</div>
+<div class="fchips" id="fchips" role="group" aria-label="Filter by occasion"></div>
+<p class="note">Example prices for this preview. Final prices are set with our gift partner.</p>
+<ul class="grid" id="all"></ul>
+</div></section>
+<section class="band" id="help" aria-label="Corporate gifting and help" style="padding-top:0"><div class="wrap duo">
+<div style="background:var(--sand)"><p class="over">Corporate gifting</p><h3>Gifts your team will actually keep</h3><p>Personalised pens, diaries and festive hampers with each person's name and your logo. Bulk pricing from 25 pieces.</p><button class="btn ruby" type="button" data-filter="corporate">See corporate gifts</button></div>
+<div style="background:var(--rose)"><p class="over">Not sure what to gift?</p><h3>Tell us about them. We'll find the gift.</h3><p>Share the occasion, your budget and a little about them on WhatsApp. We reply with three ideas that fit.</p><a class="btn wa" href="https://wa.me/916301521358?text=Hi%20PyaarBox!%20I%20need%20help%20choosing%20a%20gift.">Ask on WhatsApp</a><small style="color:var(--mute)">WhatsApp +91 63015 21358</small></div>
+</div></section>
+<section class="band how" aria-labelledby="ft"><div class="wrap faq">
+<p class="over">Good to know</p><h2 class="h2" id="ft" style="margin-bottom:18px">Delivery, previews and reprints</h2>
+<details><summary>When will I see my design?</summary><p>Within a few hours of your order we send a design preview to your WhatsApp. We only make the gift once you approve it, and you can ask for any change.</p></details>
+<details><summary>How long does delivery take?</summary><p>Gifts are made in 1 to 2 days after you approve the preview, then delivered in 2 to 3 days across Andhra Pradesh, with tracking on WhatsApp.</p></details>
+<details><summary>How do I send photos?</summary><p>After you order, send the original photos to us on WhatsApp at +91 63015 21358. Originals print much sharper than forwarded copies.</p></details>
+<details><summary>What if something is wrong?</summary><p>If your gift arrives damaged or does not match the approved preview, send an unboxing photo within 48 hours and we remake it free.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="ft">
+<div><img class="lg-l" src="img/logo.png" alt="PyaarBox" width="160" height="44" style="height:44px;width:auto;margin-bottom:12px"><img class="lg-d" src="img/logo-light.png" alt="PyaarBox" width="160" height="44" style="height:44px;width:auto;margin-bottom:12px"><p>Personalised gifts that say what words can't. Made in Andhra Pradesh, with a free design preview on every order.</p><p class="te" lang="te" style="color:var(--rtxt)">ప్రేమతో పంపండి</p></div>
+<div><h4>Shop</h4><ul><li><a href="#gifts" data-filter="birthday">Birthday</a></li><li><a href="#gifts" data-filter="anniversary">Anniversary</a></li><li><a href="#gifts" data-filter="hampers">Hampers</a></li><li><a href="#gifts" data-filter="corporate">Corporate</a></li></ul></div>
+<div><h4>Help</h4><ul><li><a href="#help">Gift help</a></li><li><a href="#midnight">Midnight surprise</a></li><li><a href="#ft">Delivery &amp; reprints</a></li></ul></div>
+<div><h4>Talk to us</h4><p>9 am to 9 pm, every day.<br>WhatsApp +91 63015 21358</p><a class="btn wa" href="https://wa.me/916301521358">Chat on WhatsApp</a></div>
+</div>
+<div class="fine"><span>© 2026 PyaarBox · Andhra Pradesh</span><span>Store preview · example prices</span></div>
+</div></footer>
+<a class="float" href="https://wa.me/916301521358?text=Hi%20PyaarBox!%20I%20have%20a%20question%20about%20a%20gift." aria-label="Chat with PyaarBox on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.3 19.7l1.2-3.7A8.2 8.2 0 1 1 8.3 18.8z"/><path d="M9.1 8.4c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c.4.9 1.2 1.7 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.6.8-.6.3-1.5.4-2.7-.1-1.6-.7-3-2.1-3.7-3.7-.5-1.2-.4-2.1-.2-2.8z" fill="currentColor" stroke="none"/></svg></a>
+<dialog id="pd" aria-labelledby="pdT"><button class="x" type="button" data-close aria-label="Close">×</button><div class="pd" id="pdBody"></div></dialog>
+<dialog id="bag" aria-labelledby="bagT"><div class="bag"><header><h2 id="bagT" style="font-size:26px">Your gift box</h2><button class="x" style="position:static" type="button" data-close aria-label="Close">×</button></header><ul id="bagList"></ul><div class="foot" id="bagFoot"></div></div></dialog>
+<script>
+{
+const P=[{"handle":"midnight-surprise-box","title":"Midnight Surprise Box","price":1999,"cmp":0,"tags":["midnight-surprise","bestseller","birthday"],"type":"Surprises","desc":"Cake, a personalised gift and balloons at their door at 12 midnight. Currently in Vijayawada and Guntur.","pers":"Name, address and delivery date"},{"handle":"personalised-name-led-lamp","title":"Personalised Name LED Lamp","price":999,"cmp":1499,"tags":["birthday","for-her","bestseller"],"type":"Lamps","desc":"A warm glowing heart with the name of someone you love, on a solid wood base. Lovely on a bedside table, beautiful in a reaction reel.","pers":"Name to engrave (up to 10 letters)"},{"handle":"couple-name-photo-frame","title":"Couple Name Photo Frame","price":799,"cmp":1199,"tags":["anniversary","for-her","bestseller"],"type":"Frames","desc":"Your photo, your names and your special date in a ruby wooden frame. Our most-loved gift for couples.","pers":"Photo, names and date"},{"handle":"pyaar-jar-50-reasons","title":"Pyaar Jar: 50 Reasons","price":649,"cmp":0,"tags":["anniversary","for-her","bestseller","signature"],"type":"Signature","desc":"Fifty hand-rolled notes, each with one reason you love them, in a glass jar. Send us your reasons or let us help you write them.","pers":"Your 50 reasons (we can help)"},{"handle":"photo-cushion","title":"Personalised Photo Cushion","price":649,"cmp":899,"tags":["birthday","for-amma-nanna"],"type":"Cushions","desc":"Your favourite photo and a short line, printed on a soft 16 × 16 inch cushion with filler. A hug they can keep.","pers":"Photo and a short line"},{"handle":"custom-photo-mug","title":"Custom Photo Mug","price":349,"cmp":499,"tags":["birthday","for-him","for-amma-nanna"],"type":"Mugs","desc":"A glossy ceramic mug with your photo and words. Their morning chai, now with a smile.","pers":"Photo and a short line"},{"handle":"photo-cube-box","title":"Photo Cube Surprise Box","price":549,"cmp":0,"tags":["birthday","for-her"],"type":"Photo gifts","desc":"Open the box and photos pop out on every side. Add up to 6 memories and a hidden message inside.","pers":"Up to 6 photos and a message"},{"handle":"couple-caricature-frame","title":"Couple Caricature Frame","price":1299,"cmp":1799,"tags":["birthday","anniversary"],"type":"Frames","desc":"A hand-drawn style caricature of the two of you, made from your photo, in a wooden frame. Funny, sweet and totally them.","pers":"Couple photo and names"},{"handle":"star-map-the-night-we-met","title":"Star Map: The Night We Met","price":899,"cmp":1299,"tags":["anniversary","for-her"],"type":"Frames","desc":"The real night sky over your city on the date that matters, framed with your names. Science, but make it romantic.","pers":"Date, city and names"},{"handle":"led-heart-photo-frame","title":"LED Heart Photo Frame","price":1099,"cmp":1499,"tags":["anniversary","for-her"],"type":"Lamps","desc":"A heart-shaped photo frame ringed with warm LED lights. Switch it on and watch them melt.","pers":"Couple photo"},{"handle":"couple-keychain-set","title":"Couple Name Keychain Set","price":299,"cmp":449,"tags":["anniversary","birthday"],"type":"Accessories","desc":"Two heart keychains with your names, one for each of you. Small, sweet and always with them.","pers":"Two names"},{"handle":"photo-moon-lamp","title":"Photo Moon Lamp","price":1199,"cmp":1699,"tags":["anniversary","for-her"],"type":"Lamps","desc":"A glowing moon lamp with your photo inside. I love you to the moon and back, literally.","pers":"Photo"},{"handle":"family-tree-frame","title":"Family Tree Frame","price":1199,"cmp":1599,"tags":["for-amma-nanna"],"type":"Frames","desc":"Every name in your family on one beautiful tree, in English or Telugu. A gift that grows more precious every year.","pers":"Family name and member names"},{"handle":"engraved-wooden-plaque","title":"Engraved Wooden Plaque","price":899,"cmp":1199,"tags":["for-amma-nanna","corporate"],"type":"Engraved","desc":"Names, a date and a few words laser-engraved on solid wood. Perfect for anniversaries, retirements and housewarmings.","pers":"Names, date and message"},{"handle":"personalised-leather-wallet","title":"Personalised Leather Wallet","price":699,"cmp":999,"tags":["for-him","for-amma-nanna"],"type":"Accessories","desc":"A genuine leather wallet with his name embossed. For Nanna, for Annayya, for him.","pers":"Name to emboss"},{"handle":"name-engraved-pen-set","title":"Name Engraved Pen Set","price":499,"cmp":699,"tags":["for-him","corporate"],"type":"Stationery","desc":"Two premium pens in a gift box, engraved with a name. Great for doctors, teachers and new jobs.","pers":"Name to engrave"},{"handle":"family-photo-calendar-2027","title":"Family Photo Calendar 2027","price":449,"cmp":0,"tags":["for-amma-nanna"],"type":"Photo gifts","desc":"Twelve months, twelve family photos, with everyone's birthdays marked. Amma will never miss one again.","pers":"12 photos and birthdays"},{"handle":"sankranti-pandaga-hamper","title":"Sankranti Pandaga Hamper","price":1499,"cmp":1999,"tags":["festivals","hampers"],"type":"Hampers","desc":"A festive hamper for the whole family: sweets, a kite, a personalised card and our ruby box. Pandaga wishes, delivered.","pers":"Family name for the card"},{"handle":"rakhi-combo-for-brother","title":"Rakhi Combo for Annayya","price":599,"cmp":799,"tags":["festivals","for-him"],"type":"Festive","desc":"A designer rakhi, chocolates and a personalised card for your brother, packed in our gift box.","pers":"Brother's name and your message"},{"handle":"diwali-glow-hamper","title":"Diwali Glow Hamper","price":1999,"cmp":2499,"tags":["festivals","hampers","corporate"],"type":"Hampers","desc":"Diyas, sweets and a personalised note in our ruby box. Also available in bulk for teams and clients.","pers":"Name or company for the note"},{"handle":"chinna-celebration-hamper","title":"Chinna Celebration Hamper","price":799,"cmp":0,"tags":["hampers","birthday"],"type":"Hampers","desc":"A little box of big love: treats, a personalised card and a small keepsake.","pers":"Name for the card"},{"handle":"grand-celebration-hamper","title":"Grand Celebration Hamper","price":2999,"cmp":3499,"tags":["hampers","anniversary"],"type":"Hampers","desc":"Our biggest hamper: a personalised photo frame, treats, a candle and a handwritten note, for the moments that deserve more.","pers":"Photo, names and message"},{"handle":"message-in-a-bottle","title":"Message in a Bottle","price":399,"cmp":549,"tags":["midnight-surprise","for-her"],"type":"Signature","desc":"Your love letter rolled into a glass bottle, tied with a ruby ribbon. Old-school romance that still works.","pers":"Your letter (up to 200 words)"},{"handle":"engraved-diary-and-pen-set","title":"Engraved Diary and Pen Set","price":699,"cmp":899,"tags":["corporate","for-him"],"type":"Stationery","desc":"A premium 2027 planner and pen with a name on the cover. Bulk pricing for teams and events.","pers":"Name for the cover"},{"handle":"magic-photo-mug","title":"Magic Photo Mug","price":449,"cmp":599,"tags":["for-him","birthday"],"type":"Mugs","desc":"Black when empty. Pour hot chai and your photo appears. A small gift with a big wow.","pers":"Photo and a short line"}];
+const OCC=[['birthday','Birthday','#F9E3E6'],['anniversary','Anniversary & Couples','#F6DCC9'],['for-her','For Her','#FBEBD0'],['for-him','For Him','#E6E9DD'],['for-amma-nanna','Amma & Nanna','#F1E4F0'],['festivals','Festivals','#FBE5C6']];
+const FIL=[['all','All gifts'],...OCC.map(o=>[o[0],o[1]]),['hampers','Hampers'],['midnight-surprise','Midnight'],['corporate','Corporate']];
+const WA='https://wa.me/916301521358?text=';
+const $=s=>document.querySelector(s);
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const save=p=>p.cmp?Math.floor((p.cmp-p.price)*100/p.cmp):0;
+const card=p=>`<li class="card"><button class="im" type="button" data-open="${p.handle}" aria-label="${esc(p.title)}"><img src="img/${p.handle}.jpg" alt="" width="800" height="800" loading="lazy">${save(p)?`<span class="badge">Save ${save(p)}%</span>`:''}</button><h3>${esc(p.title)}</h3><span class="price">${inr(p.price)}${p.cmp?`<s>${inr(p.cmp)}</s>`:''}</span><button class="add" type="button" data-open="${p.handle}">Personalise</button></li>`;
+let filter='all',query='',sort='pop',bag=[];
+try{bag=JSON.parse(localStorage.getItem('pb-bag')||'[]')}catch(e){bag=[]}
+$('#occ').innerHTML=OCC.map(([k,l,t])=>{const list=P.filter(p=>p.tags.includes(k));return `<li><button type="button" data-filter="${k}" style="--t:${t}"><img src="img/${list[0].handle}.jpg" alt="" width="800" height="800" loading="lazy"><b>${l}</b><small>${list.length} gifts</small></button></li>`}).join('');
+$('#best').innerHTML=P.filter(p=>p.tags.includes('bestseller')).map(card).join('');
+const renderChips=()=>{$('#fchips').innerHTML=FIL.map(([k,l])=>`<button type="button" data-chip="${k}" aria-pressed="${k===filter}">${l}</button>`).join('')};
+const renderAll=()=>{let list=P.filter(p=>(filter==='all'||p.tags.includes(filter))&&(!query||(p.title+' '+p.type+' '+p.desc).toLowerCase().includes(query)));if(sort==='lo')list=[...list].sort((a,b)=>a.price-b.price);if(sort==='hi')list=[...list].sort((a,b)=>b.price-a.price);$('#all').innerHTML=list.length?list.map(card).join(''):`<li class="empty">No gifts match that yet. <button class="lnk" type="button" data-chip="all">Show all gifts</button></li>`;$('#count').textContent=list.length+(list.length===1?' gift':' gifts')};
+const setFilter=k=>{filter=k;query='';$('#q').value='';renderChips();renderAll()};
+const persist=()=>{try{localStorage.setItem('pb-bag',JSON.stringify(bag))}catch(e){}};
+const renderBag=()=>{const n=bag.reduce((a,b)=>a+b.qty,0);const c=$('#bagCount');c.textContent=n;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+if(!bag.length){$('#bagList').innerHTML='<li style="display:block;border:0;color:var(--mute);padding-top:10px">Your gift box is empty. Pick a gift and personalise it.</li>';$('#bagFoot').innerHTML='<a class="btn ruby" href="#gifts" data-close style="width:100%">Browse gifts</a>';return}
+$('#bagList').innerHTML=bag.map((b,i)=>{const p=P.find(x=>x.handle===b.h);return `<li><img src="img/${p.handle}.jpg" alt=""><div><b>${esc(p.title)}</b><small>${b.qty} × ${inr(p.price)}</small><small>For: ${esc(b.names)}${b.date?' · '+esc(b.date):''}</small>${b.msg?`<small>“${esc(b.msg)}”</small>`:''}</div><button class="rm" type="button" data-rm="${i}" aria-label="Remove ${esc(p.title)}">Remove</button></li>`}).join('');
+const total=bag.reduce((a,b)=>a+b.qty*P.find(x=>x.handle===b.h).price,0);
+const msg='Hi PyaarBox! I would like to order:\n'+bag.map((b,i)=>{const p=P.find(x=>x.handle===b.h);return `${i+1}. ${p.title} x${b.qty} (${inr(p.price*b.qty)})\n   Names: ${b.names}${b.date?'\n   Date: '+b.date:''}${b.msg?'\n   Message: '+b.msg:''}`}).join('\n')+`\nTotal: ${inr(total)}\nDelivery city: `;
+$('#bagFoot').innerHTML=`<div class="tot"><span>Total</span><span>${inr(total)}</span></div><a class="btn wa" style="width:100%" href="${WA+encodeURIComponent(msg)}">Send order on WhatsApp</a><p class="note" style="margin:10px 0 0">Opens WhatsApp to +91 63015 21358 with your order filled in. We confirm and send your design preview there.</p>`};
+const openProduct=h=>{const p=P.find(x=>x.handle===h);if(!p)return;
+$('#pdBody').innerHTML=`<img src="img/${p.handle}.jpg" alt="${esc(p.title)}" width="800" height="800"><form class="in" id="pf" novalidate><p class="over">${esc(p.type)}</p><h2 id="pdT">${esc(p.title)}</h2><span class="price">${inr(p.price)}${p.cmp?`<s>${inr(p.cmp)}</s>`:''}</span><p style="color:var(--mute)">${esc(p.desc)}</p><p style="font-size:14px;margin:0"><b>You personalise:</b> ${esc(p.pers)}</p>
+<label class="fld"><span>Names to print</span><input name="names" maxlength="60" autocomplete="off" placeholder="e.g. Ravi &amp; Sita" aria-describedby="nerr"></label><p class="err" id="nerr" aria-live="polite"></p>
+<label class="fld"><span>Special date <em>(optional)</em></span><input name="date" maxlength="40" autocomplete="off" placeholder="e.g. 14 Feb 2022"></label>
+<label class="fld"><span>Your message <em>(optional)</em></span><textarea name="msg" maxlength="200" placeholder="A line from your heart, in English or Telugu"></textarea></label>
+<div class="qty"><button type="button" data-q="-1" aria-label="Fewer">−</button><output id="qv">1</output><button type="button" data-q="1" aria-label="More">+</button></div>
+<p class="tip">Photos: after you order, send them on WhatsApp. We share a free design preview before we make anything.</p>
+<div class="acts"><button class="btn ruby" type="submit">Add to gift box</button><a class="btn wa" id="buyNow" href="#">Order on WhatsApp</a></div></form>`;
+const f=$('#pf');let q=1;
+const read=()=>({names:f.names.value.trim(),date:f.date.value.trim(),msg:f.msg.value.trim()});
+const check=()=>{const ok=!!read().names;$('#nerr').textContent=ok?'':'Please add the names to print.';if(!ok)f.names.focus();return ok};
+f.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){q=Math.max(1,Math.min(20,q+Number(b.dataset.q)));$('#qv').textContent=q}});
+f.addEventListener('submit',e=>{e.preventDefault();if(!check())return;bag.push({h:p.handle,qty:q,...read()});persist();renderBag();$('#pd').close();$('#bag').showModal()});
+const upd=()=>{const d=read();$('#buyNow').href=WA+encodeURIComponent(`Hi PyaarBox! I would like to order:\n${p.title} x${q} (${inr(p.price*q)})\nNames: ${d.names}${d.date?'\nDate: '+d.date:''}${d.msg?'\nMessage: '+d.msg:''}\nDelivery city: `)};
+f.addEventListener('input',upd);f.addEventListener('click',upd);upd();
+$('#buyNow').addEventListener('click',e=>{if(!check())e.preventDefault()});
+$('#pd').showModal()};
+document.addEventListener('click',e=>{const t=e.target;
+const o=t.closest('[data-open]');if(o){openProduct(o.dataset.open);return}
+const fl=t.closest('[data-filter]');if(fl){e.preventDefault();setFilter(fl.dataset.filter);$('#gifts').scrollIntoView();return}
+const ch=t.closest('[data-chip]');if(ch){setFilter(ch.dataset.chip);return}
+const rm=t.closest('[data-rm]');if(rm){bag.splice(Number(rm.dataset.rm),1);persist();renderBag();return}
+const cl=t.closest('[data-close]');if(cl){const d=cl.closest('dialog');if(d)d.close();return}
+if(t.tagName==='DIALOG')t.close()});
+$('#bagBtn').addEventListener('click',()=>$('#bag').showModal());
+$('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();if(query&&filter!=='all'){filter='all';renderChips()}renderAll()});
+$('#sort').addEventListener('change',e=>{sort=e.target.value;renderAll()});
+renderChips();renderAll();renderBag();$('#bagCount').classList.remove('bump');
+}
+</script>
+</body>
+</html>
