@@ -1,0 +1,8 @@
+name = "rootfix-scan"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://rootfix.in,https://www.rootfix.in,https://mokaseshu.github.io"
+MODEL = "claude-haiku-5-5"
+GRAPH_VERSION = "v26.0"
