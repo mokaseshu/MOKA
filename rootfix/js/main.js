@@ -142,6 +142,13 @@
     }
   }
 
+  var agb=$$(".agfilter .tab");
+  if(agb.length){agb.forEach(function(b){b.addEventListener("click",function(){
+    agb.forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
+    $$(".ag").forEach(function(a){a.hidden=!(b.dataset.plan==="all"||a.dataset.plan===b.dataset.plan)});
+    if(hasG){ScrollTrigger.refresh();gsap.set($$(".ag:not([hidden])"),{opacity:1,y:0})}
+  })})}
+
   var form=$("#diag-form");
   if(form){
     var pchips=$$(".chip",form),prob="";
