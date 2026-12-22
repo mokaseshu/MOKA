@@ -158,23 +158,65 @@ dialog::backdrop{background:rgba(42,10,20,.55);backdrop-filter:blur(3px)}
 .bag .foot{padding:18px 22px 24px;border-top:1px solid var(--line)}
 .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.hearts{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hearts i{position:absolute;bottom:-40px;color:rgba(227,169,60,.5);font-style:normal;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-760px) rotate(25deg);opacity:0}}
+.hero .wrap{position:relative;z-index:1}
+.ann b{color:var(--gold)}
+.studio{background:linear-gradient(180deg,var(--sand),var(--bg))}
+.st{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.stage{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1;box-shadow:0 40px 80px -40px rgba(74,12,33,.55)}
+.stage svg{width:100%;height:100%;display:block}
+.live{position:absolute;top:16px;left:16px;background:rgba(255,248,241,.92);color:#2A1418;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;display:flex;gap:6px;align-items:center}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#1F8F4E;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ruby);border-color:var(--ruby);color:#fff}
+.st .price{font-size:22px;display:block;margin:14px 0 0}
+@media(max-width:860px){.st{grid-template-columns:1fr;gap:28px}}
+.finder{background:var(--deep);color:#FFF1E6;position:relative;overflow:hidden}
+.finder .over{color:var(--gold)}.finder h2{color:#fff}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0}
+.qs fieldset{border:1px solid rgba(255,241,230,.18);border-radius:22px;padding:18px;margin:0}
+.qs legend{font:600 19px 'Fraunces',serif;padding:0 6px}
+.qs .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qs button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,241,230,.3);background:transparent;color:#FFF1E6;cursor:pointer;font-weight:500}
+.qs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2A1418;font-weight:700}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
+.res li{background:#FFF8F1;color:#2A1418;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;padding-inline-end:14px}
+.res img{width:110px;height:110px;object-fit:cover}
+.res b{display:block;font-size:15px}.res .price{color:var(--ruby)}
+.res button{margin-top:6px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--ruby);color:#fff;font-weight:700;cursor:pointer}
+.why{font-size:13px;color:#6E5A5E}
+@media(max-width:900px){.qs,.res{grid-template-columns:1fr}}
+.pd .stage{border-radius:0;box-shadow:none;align-self:start;position:sticky;top:0}
+.eta{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+.eta select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-size:16px}
+.eta b{color:var(--rtxt)}
+.marq{background:var(--ruby);color:#FFF1E6;overflow:hidden;white-space:nowrap;padding:14px 0;font:600 18px 'Fraunces',serif}
+.marq div{display:inline-block;animation:mq 38s linear infinite}
+.marq span{margin:0 26px}.marq span::after{content:"♥";color:var(--gold);margin-left:52px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hearts,.live::before{display:none}}
 </style>
 </head>
 <body>
 <div class="ann">Free design preview on WhatsApp with every order · <a href="#midnight">Midnight surprises in Vijayawada &amp; Guntur</a></div>
 <header><div class="wrap hd">
 <a class="logo" href="#top" aria-label="PyaarBox home"><img class="lg-l" src="img/logo.png" alt="PyaarBox" width="130" height="36"><img class="lg-d" src="img/logo-light.png" alt="PyaarBox" width="130" height="36"></a>
-<nav aria-label="Main"><a href="#occasions">Occasions</a><a href="#bestsellers">Bestsellers</a><a href="#midnight">Midnight</a><a class="keep" href="#gifts">All gifts</a><a href="#help">Help</a></nav>
+<nav aria-label="Main"><a href="#studio">Try it live</a><a href="#finder">Gift finder</a><a href="#occasions">Occasions</a><a href="#midnight">Midnight</a><a class="keep" href="#gifts">All gifts</a><a href="#help">Help</a></nav>
 <button class="bagbtn" id="bagBtn" type="button" aria-haspopup="dialog">Gift box <b id="bagCount">0</b></button>
 </div></header>
 <main id="top">
-<section class="hero" aria-labelledby="ht">
+<section class="hero" aria-labelledby="ht"><div class="hearts" aria-hidden="true"><i style="left:8%;font-size:18px;animation-duration:14s;animation-delay:0s">♥</i><i style="left:22%;font-size:12px;animation-duration:18s;animation-delay:3s">♥</i><i style="left:36%;font-size:22px;animation-duration:16s;animation-delay:6s">♥</i><i style="left:52%;font-size:14px;animation-duration:20s;animation-delay:1s">♥</i><i style="left:64%;font-size:20px;animation-duration:15s;animation-delay:8s">♥</i><i style="left:78%;font-size:12px;animation-duration:19s;animation-delay:4s">♥</i><i style="left:90%;font-size:16px;animation-duration:17s;animation-delay:10s">♥</i></div>
 <img src="img/hero.jpg" alt="Personalised name lamp, couple photo frame and Pyaar Jar" width="1800" height="975" fetchpriority="high">
 <div class="wrap">
 <p class="te" lang="te">ప్రేమతో పంపండి</p>
 <h1 id="ht">Gifts that say it <em>for you</em></h1>
 <p class="sub">Personalised gifts with their name, your photos and your words. See a free preview on WhatsApp before we make it. Delivered across Andhra Pradesh.</p>
-<div class="ctas"><a class="btn gold" href="#gifts">Shop all gifts</a><a class="btn line" href="#midnight">Plan a midnight surprise</a></div>
+<div class="ctas"><a class="btn gold" href="#studio">Try it with their name</a><a class="btn line" href="#gifts">Shop all gifts</a></div>
 <ul class="chips"><li>Free WhatsApp preview</li><li>Ruby gift box</li><li>Ships in 2–3 days</li></ul>
 </div>
 </section>
@@ -184,6 +226,20 @@ dialog::backdrop{background:rgba(42,10,20,.55);backdrop-filter:blur(3px)}
 <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 6.5h11v10h-11zM13.5 9.5h4l3 3.2v3.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><span><b>Ships in 2–3 days</b><small>Across Andhra Pradesh</small></span></li>
 <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i><span><b>Midnight delivery</b><small>Vijayawada &amp; Guntur</small></span></li>
 </ul></section>
+<div class="marq" aria-hidden="true"><div><span>Name lamps</span><span>Star maps</span><span>Pyaar Jars</span><span>Midnight surprises</span><span>Couple frames</span><span>Festive hampers</span><span>Engraved keepsakes</span><span>Name lamps</span><span>Star maps</span><span>Pyaar Jars</span><span>Midnight surprises</span><span>Couple frames</span><span>Festive hampers</span><span>Engraved keepsakes</span></div></div>
+<section class="band studio" id="studio" aria-labelledby="sct"><div class="wrap st">
+<div class="stage rv"><span class="live">Live preview</span><div id="stSvg"></div></div>
+<div class="rv">
+<p class="over">See it before you buy</p>
+<h2 class="h2" id="sct">Type their name. Watch it come alive.</h2>
+<p class="lead">This is how your gift will look. Change the words and the preview updates as you type. Our team still sends a proper design preview on WhatsApp before we make it.</p>
+<div class="tabs" id="stTabs" role="group" aria-label="Choose a gift"></div>
+<label class="fld"><span id="stL1">Name</span><input id="stName" maxlength="40" autocomplete="off" value="Amma"></label>
+<label class="fld"><span id="stL2">Date <em>(optional)</em></span><input id="stDate" maxlength="30" autocomplete="off" value="14 · 02 · 2024"></label>
+<span class="price" id="stPrice"></span>
+<div class="acts"><button class="btn ruby" type="button" id="stGo">Personalise this gift</button></div>
+</div>
+</div></section>
 <section class="band" id="occasions" aria-labelledby="ot"><div class="wrap">
 <div class="center"><p class="over">Shop by occasion</p><h2 class="h2" id="ot">Who are you celebrating?</h2></div>
 <ul class="occ" id="occ"></ul>
@@ -191,6 +247,16 @@ dialog::backdrop{background:rgba(42,10,20,.55);backdrop-filter:blur(3px)}
 <section class="band" id="bestsellers" aria-labelledby="bt" style="padding-top:0"><div class="wrap">
 <div class="row"><div><p class="over">Loved across Andhra</p><h2 class="h2" id="bt">Bestsellers</h2></div><a class="lnk" href="#gifts">See all gifts</a></div>
 <ul class="grid" id="best"></ul>
+</div></section>
+<section class="band finder" id="finder" aria-labelledby="fdt"><div class="wrap">
+<p class="over">Gift finder</p>
+<h2 class="h2" id="fdt">The right gift in three taps</h2>
+<div class="qs">
+<fieldset><legend>Who is it for?</legend><div class="opts" data-q="who"><button type="button" data-v="partner" aria-pressed="true">Partner</button><button type="button" data-v="parents" aria-pressed="false">Amma &amp; Nanna</button><button type="button" data-v="sibling" aria-pressed="false">Sibling</button><button type="button" data-v="friend" aria-pressed="false">Friend</button><button type="button" data-v="team" aria-pressed="false">Team or client</button></div></fieldset>
+<fieldset><legend>What's the occasion?</legend><div class="opts" data-q="occ"><button type="button" data-v="birthday" aria-pressed="true">Birthday</button><button type="button" data-v="anniversary" aria-pressed="false">Anniversary</button><button type="button" data-v="festival" aria-pressed="false">Festival</button><button type="button" data-v="any" aria-pressed="false">Just because</button></div></fieldset>
+<fieldset><legend>Your budget</legend><div class="opts" data-q="bud"><button type="button" data-v="0-500" aria-pressed="false">Under ₹500</button><button type="button" data-v="500-1000" aria-pressed="true">₹500–1,000</button><button type="button" data-v="1000-2000" aria-pressed="false">₹1,000–2,000</button><button type="button" data-v="2000-99999" aria-pressed="false">₹2,000+</button></div></fieldset>
+</div>
+<ul class="res" id="fRes" aria-live="polite"></ul>
 </div></section>
 <section class="band how" aria-labelledby="hw"><div class="wrap">
 <div class="center"><p class="over">How it works</p><h2 class="h2" id="hw">Personal, without the stress</h2></div>
@@ -274,21 +340,24 @@ $('#bagList').innerHTML=bag.map((b,i)=>{const p=P.find(x=>x.handle===b.h);return
 const total=bag.reduce((a,b)=>a+b.qty*P.find(x=>x.handle===b.h).price,0);
 const msg='Hi PyaarBox! I would like to order:\n'+bag.map((b,i)=>{const p=P.find(x=>x.handle===b.h);return `${i+1}. ${p.title} x${b.qty} (${inr(p.price*b.qty)})\n   Names: ${b.names}${b.date?'\n   Date: '+b.date:''}${b.msg?'\n   Message: '+b.msg:''}`}).join('\n')+`\nTotal: ${inr(total)}\nDelivery city: `;
 $('#bagFoot').innerHTML=`<div class="tot"><span>Total</span><span>${inr(total)}</span></div><a class="btn wa" style="width:100%" href="${WA+encodeURIComponent(msg)}">Send order on WhatsApp</a><p class="note" style="margin:10px 0 0">Opens WhatsApp to +91 63015 21358 with your order filled in. We confirm and send your design preview there.</p>`};
-const openProduct=h=>{const p=P.find(x=>x.handle===h);if(!p)return;
-$('#pdBody').innerHTML=`<img src="img/${p.handle}.jpg" alt="${esc(p.title)}" width="800" height="800"><form class="in" id="pf" novalidate><p class="over">${esc(p.type)}</p><h2 id="pdT">${esc(p.title)}</h2><span class="price">${inr(p.price)}${p.cmp?`<s>${inr(p.cmp)}</s>`:''}</span><p style="color:var(--mute)">${esc(p.desc)}</p><p style="font-size:14px;margin:0"><b>You personalise:</b> ${esc(p.pers)}</p>
+const openProduct=(h,pre={})=>{const p=P.find(x=>x.handle===h);if(!p)return;const mk=MAP[h];
+$('#pdBody').innerHTML=`${mk?`<div class="stage" id="pdSvg"><span class="live">Live preview</span><div></div></div>`:`<img src="img/${p.handle}.jpg" alt="${esc(p.title)}" width="800" height="800">`}<form class="in" id="pf" novalidate><p class="over">${esc(p.type)}</p><h2 id="pdT">${esc(p.title)}</h2><span class="price">${inr(p.price)}${p.cmp?`<s>${inr(p.cmp)}</s>`:''}</span><p style="color:var(--mute)">${esc(p.desc)}</p><p style="font-size:14px;margin:0"><b>You personalise:</b> ${esc(p.pers)}</p>
 <label class="fld"><span>Names to print</span><input name="names" maxlength="60" autocomplete="off" placeholder="e.g. Ravi &amp; Sita" aria-describedby="nerr"></label><p class="err" id="nerr" aria-live="polite"></p>
 <label class="fld"><span>Special date <em>(optional)</em></span><input name="date" maxlength="40" autocomplete="off" placeholder="e.g. 14 Feb 2022"></label>
 <label class="fld"><span>Your message <em>(optional)</em></span><textarea name="msg" maxlength="200" placeholder="A line from your heart, in English or Telugu"></textarea></label>
+<div class="eta"><label for="city">Deliver to</label><select id="city"><option value="3">Vijayawada</option><option value="3">Guntur</option><option value="4">Visakhapatnam</option><option value="4">Tirupati</option><option value="4">Nellore</option><option value="4">Other city in AP</option><option value="6">Rest of India</option></select><span>Arrives by <b id="etaD"></b></span></div>
 <div class="qty"><button type="button" data-q="-1" aria-label="Fewer">−</button><output id="qv">1</output><button type="button" data-q="1" aria-label="More">+</button></div>
 <p class="tip">Photos: after you order, send them on WhatsApp. We share a free design preview before we make anything.</p>
 <div class="acts"><button class="btn ruby" type="submit">Add to gift box</button><a class="btn wa" id="buyNow" href="#">Order on WhatsApp</a></div></form>`;
-const f=$('#pf');let q=1;
+const f=$('#pf');let q=1;f.names.value=pre.names||'';f.date.value=pre.date||'';f.msg.value=pre.msg||'';
+const eta=()=>{const d=new Date();d.setDate(d.getDate()+Number($('#city').value));if(d.getDay()===0)d.setDate(d.getDate()+1);$('#etaD').textContent=d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})};$('#city').addEventListener('change',eta);eta();
+const live=()=>{if(mk){const d=read();$('#pdSvg div').innerHTML=MOCK[mk]({names:d.names,date:d.date,msg:d.msg})}};
 const read=()=>({names:f.names.value.trim(),date:f.date.value.trim(),msg:f.msg.value.trim()});
 const check=()=>{const ok=!!read().names;$('#nerr').textContent=ok?'':'Please add the names to print.';if(!ok)f.names.focus();return ok};
 f.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){q=Math.max(1,Math.min(20,q+Number(b.dataset.q)));$('#qv').textContent=q}});
 f.addEventListener('submit',e=>{e.preventDefault();if(!check())return;bag.push({h:p.handle,qty:q,...read()});persist();renderBag();$('#pd').close();$('#bag').showModal()});
-const upd=()=>{const d=read();$('#buyNow').href=WA+encodeURIComponent(`Hi PyaarBox! I would like to order:\n${p.title} x${q} (${inr(p.price*q)})\nNames: ${d.names}${d.date?'\nDate: '+d.date:''}${d.msg?'\nMessage: '+d.msg:''}\nDelivery city: `)};
-f.addEventListener('input',upd);f.addEventListener('click',upd);upd();
+const upd=()=>{const d=read();$('#buyNow').href=WA+encodeURIComponent(`Hi PyaarBox! I would like to order:\n${p.title} x${q} (${inr(p.price*q)})\nNames: ${d.names}${d.date?'\nDate: '+d.date:''}${d.msg?'\nMessage: '+d.msg:''}\nDelivery city: ${$('#city').selectedOptions[0].text}`)};
+f.addEventListener('input',()=>{upd();live()});f.addEventListener('click',upd);upd();live();
 $('#buyNow').addEventListener('click',e=>{if(!check())e.preventDefault()});
 $('#pd').showModal()};
 document.addEventListener('click',e=>{const t=e.target;
@@ -301,6 +370,49 @@ if(t.tagName==='DIALOG')t.close()});
 $('#bagBtn').addEventListener('click',()=>$('#bag').showModal());
 $('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();if(query&&filter!=='all'){filter='all';renderChips()}renderAll()});
 $('#sort').addEventListener('change',e=>{sort=e.target.value;renderAll()});
+const SV='<svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live preview of your gift">';
+const fit=(s,base,max)=>s.length>max?Math.max(18,Math.round(base*max/s.length)):base;
+const bg=(a,b)=>`<defs><radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="800" height="800" fill="url(#g)"/><ellipse cx="400" cy="680" rx="230" ry="26" fill="#000" opacity=".16"/>`;
+const ppl=(x,y,s,c1,c2,c3)=>`<circle cx="${x-34*s}" cy="${y}" r="${32*s}" fill="${c1}"/><circle cx="${x+34*s}" cy="${y}" r="${32*s}" fill="${c2}"/><path d="M${x-100*s} ${y+120*s}a${66*s} ${62*s} 0 0 1 ${132*s} 0zM${x-32*s} ${y+120*s}a${66*s} ${62*s} 0 0 1 ${132*s} 0z" fill="${c3}"/>`;
+const T=(x,y,s,fs,fam,fill,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${fam}" font-size="${fs}" fill="${fill}" ${extra}>${esc(s)}</text>`;
+const CAV="Caveat,cursive",FR="Fraunces,Georgia,serif",DM="DM Sans,sans-serif";
+const stars=Array.from({length:70},(_,i)=>{const a=Math.sin(i*12.9898)*43758.5453;const r=a-Math.floor(a);const b=Math.sin(i*78.233)*12345.678;const r2=b-Math.floor(b);return[400+Math.cos(r*6.283)*150*Math.sqrt(r2),330+Math.sin(r*6.283)*150*Math.sqrt(r2),1+((i*7)%3)]});
+const MOCK={
+lamp:d=>{const n=d.names||'Amma';return SV+bg('#3a1a22','#150709')+`<circle cx="400" cy="340" r="170" fill="#E3A93C" opacity=".18"/><rect x="285" y="160" width="230" height="400" rx="24" fill="#fff" opacity=".16" stroke="#fff" stroke-opacity=".35"/><path d="M400 452c-80-58-128-98-128-150a64 64 0 0 1 128-22a64 64 0 0 1 128 22c0 52-48 92-128 150z" fill="none" stroke="#FFD27A" stroke-width="9" filter="url(#glow)"/>`+T(400,358,n,fit(n,70,6),CAV,'#FFF3D1','font-weight="600" filter="url(#glow)"')+`<rect x="250" y="555" width="300" height="56" rx="16" fill="#C8955F"/><rect x="250" y="590" width="300" height="21" rx="10" fill="#A87444"/></svg>`},
+frame:d=>{const n=d.names||'Ravi ♥ Divya',dt=d.date||'14 · 02 · 2024';return SV+bg('#F9DCE0','#EFC3CB')+`<rect x="225" y="120" width="350" height="450" rx="14" fill="#8C1D40"/><rect x="250" y="145" width="300" height="300" rx="6" fill="#FBE5E7"/>`+ppl(400,250,1,'#E3A93C','#8C1D40','#E3A93C')+T(400,503,n,fit(n,48,12),CAV,'#fff','font-weight="600"')+T(400,540,dt,22,DM,'#E3A93C','letter-spacing="3"')+`<rect x="388" y="570" width="24" height="70" fill="#6B1230"/></svg>`},
+keys:d=>{const parts=(d.names||'Ravi & Divya').split(/\s*(?:&|and|\+|♥)\s*/i);const a=parts[0]||'Ravi',b=parts[1]||'Divya';const h=(x,c)=>`<path transform="translate(${x} 270)" d="M0 210c-95-70-150-118-150-178a75 75 0 0 1 150-26a75 75 0 0 1 150 26c0 60-55 108-150 178z" fill="${c}"/>`;return SV+bg('#FBF2E8','#EBDDCD')+`<circle cx="300" cy="190" r="34" fill="none" stroke="#9A9290" stroke-width="9"/><circle cx="500" cy="190" r="34" fill="none" stroke="#9A9290" stroke-width="9"/><path d="M300 224v52M500 224v52" stroke="#9A9290" stroke-width="9"/>`+h(310,'#8C1D40')+h(490,'#B8822B')+T(300,370,a,fit(a,46,7),CAV,'#fff','font-weight="600"')+T(500,370,b,fit(b,46,7),CAV,'#fff','font-weight="600"')+`</svg>`},
+stars:d=>{const m=d.msg||'The night we met',dt=(d.date||'Vijayawada · 14 Feb 2024').toUpperCase();return SV+bg('#EEE2D2','#DCCBB5')+`<rect x="215" y="95" width="370" height="535" fill="#2A1418"/><rect x="230" y="110" width="340" height="505" fill="#1D1A3D"/><circle cx="400" cy="330" r="165" fill="#140F2A" stroke="#E3A93C" stroke-width="3"/>`+stars.map(([x,y,r])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#FFF1E6" opacity=".85"/>`).join('')+`<path d="M320 260l60 30 50-20 40 50-30 45" fill="none" stroke="#FFF1E6" stroke-opacity=".5" stroke-width="1.5"/>`+T(400,548,m,fit(m,34,18),FR,'#FFF8F1','font-weight="600"')+T(400,585,dt,16,DM,'#E3A93C','letter-spacing="3"')+`</svg>`},
+mug:d=>{const m=d.msg||d.names||'Best Nanna Ever';return SV+bg('#F2E7DA','#E2D2BF')+`<path d="M540 300h40a70 70 0 0 1 0 140h-40" fill="none" stroke="#EDE6DF" stroke-width="34"/><rect x="235" y="215" width="310" height="405" rx="28" fill="#fff"/><ellipse cx="390" cy="218" rx="155" ry="22" fill="#EDE6DF"/><rect x="270" y="280" width="240" height="210" rx="12" fill="#F6D6D9"/>`+ppl(390,345,.85,'#E3A93C','#8C1D40','#E3A93C')+T(390,550,m,fit(m,34,16),FR,'#8C1D40','font-weight="600"')+`</svg>`},
+jar:d=>{const m=d.msg||'50 reasons I love you';return SV+bg('#FCEDEB','#F3D3D2')+`<rect x="280" y="140" width="240" height="64" rx="14" fill="#8C1D40"/><rect x="250" y="195" width="300" height="420" rx="60" fill="#fff" opacity=".75" stroke="#fff"/><rect x="290" y="240" width="220" height="56" rx="8" fill="#FFF8F1"/>`+T(400,278,m,fit(m,30,18),CAV,'#8C1D40','font-weight="600"')+[[300,330,'#E3A93C'],[370,360,'#8C1D40'],[440,345,'#F6D6D9'],[320,420,'#8C1D40'],[420,410,'#E3A93C'],[350,480,'#fff'],[440,500,'#8C1D40'],[310,540,'#E3A93C'],[400,560,'#F6D6D9']].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="58" height="26" rx="5" fill="${c}" transform="rotate(${(i%3-1)*12} ${x+29} ${y+13})" opacity=".9"/>`).join('')+`</svg>`},
+plaque:d=>{const n=d.names||'Amma & Nanna',m=d.msg||'35 years of love',dt=d.date||'EST. 1990';return SV+bg('#FBF3EA','#EBDCCB')+`<rect x="190" y="160" width="420" height="460" rx="22" fill="#C8955F"/><rect x="215" y="185" width="370" height="410" rx="10" fill="none" stroke="#8A5A32" stroke-width="3"/><path d="M400 312c-40-29-64-49-64-75a32 32 0 0 1 64-11a32 32 0 0 1 64 11c0 26-24 46-64 75z" fill="#8A5A32"/>`+T(400,385,n,fit(n,46,13),FR,'#5E3B1E','font-weight="600"')+T(400,435,m,fit(m,32,20),CAV,'#5E3B1E')+T(400,490,dt.toUpperCase(),18,DM,'#5E3B1E','letter-spacing="4"')+`</svg>`},
+wallet:d=>{const n=d.names||'Srinivas';return SV+bg('#F2E7DA','#E2D2BF')+`<rect x="185" y="215" width="430" height="315" rx="28" fill="#5C2A1B"/><rect x="210" y="240" width="380" height="265" rx="18" fill="none" stroke="#D9A86A" stroke-width="3" stroke-dasharray="10 8"/>`+T(400,385,n,fit(n,56,10),FR,'#E7B77A','font-weight="600"')+T(400,428,'GENUINE LEATHER',18,DM,'#D9A86A','letter-spacing="5"')+`</svg>`},
+diary:d=>{const n=d.names||'Priya Sharma';return SV+bg('#F2E7DA','#E2D2BF')+`<rect x="220" y="150" width="310" height="450" rx="14" fill="#8C1D40"/><rect x="220" y="150" width="40" height="450" rx="10" fill="#6B1230"/><rect x="550" y="160" width="28" height="430" rx="14" fill="#E3A93C"/><path d="M550 590l14 40 14-40z" fill="#2A1418"/>`+T(390,345,n,fit(n,42,11),FR,'#E3A93C','font-weight="600"')+T(390,385,'2027 PLANNER',16,DM,'#FFF1E6','letter-spacing="4"')+`</svg>`}
+};
+const MAP={'personalised-name-led-lamp':'lamp','led-heart-photo-frame':'frame','couple-name-photo-frame':'frame','couple-caricature-frame':'frame','couple-keychain-set':'keys','star-map-the-night-we-met':'stars','custom-photo-mug':'mug','magic-photo-mug':'mug','photo-cushion':'mug','pyaar-jar-50-reasons':'jar','engraved-wooden-plaque':'plaque','family-tree-frame':'plaque','personalised-leather-wallet':'wallet','name-engraved-pen-set':'wallet','engraved-diary-and-pen-set':'diary','message-in-a-bottle':'jar'};
+const TABS=[['personalised-name-led-lamp','Name lamp','Name','Amma',''],['couple-name-photo-frame','Couple frame','Your names','Ravi ♥ Divya','14 · 02 · 2024'],['couple-keychain-set','Keychains','Two names','Ravi & Divya',''],['star-map-the-night-we-met','Star map','Title','The night we met','Vijayawada · 14 Feb 2024'],['custom-photo-mug','Photo mug','Line on the mug','Best Nanna Ever',''],['engraved-wooden-plaque','Plaque','Names','Amma & Nanna','EST. 1990']];
+let stI=0;
+const stData=()=>{const t=TABS[stI],k=MAP[t[0]],v=$('#stName').value.trim(),dt=$('#stDate').value.trim();return k==='stars'||k==='mug'?{msg:v,date:dt,names:''}:{names:v,date:dt,msg:''}};
+const stRender=()=>{const t=TABS[stI];$('#stSvg').innerHTML=MOCK[MAP[t[0]]](stData());const p=P.find(x=>x.handle===t[0]);$('#stPrice').innerHTML=`${inr(p.price)}${p.cmp?` <s>${inr(p.cmp)}</s>`:''}`;$('#stTabs').innerHTML=TABS.map((x,i)=>`<button type="button" data-st="${i}" aria-pressed="${i===stI}">${x[1]}</button>`).join('')};
+const stSet=i=>{stI=i;const t=TABS[i];$('#stL1').textContent=t[2];$('#stName').value=t[3];$('#stDate').value=t[4];$('#stDate').closest('label').style.display=MAP[t[0]]==='lamp'||MAP[t[0]]==='keys'||MAP[t[0]]==='mug'?'none':'';stRender()};
+$('#stName').addEventListener('input',stRender);$('#stDate').addEventListener('input',stRender);
+$('#stGo').addEventListener('click',()=>{const t=TABS[stI],d=stData();openProduct(t[0],{names:d.names||$('#stName').value.trim(),date:$('#stDate').value.trim(),msg:d.msg})});
+stSet(0);
+const WHO={partner:['anniversary','for-her','for-him','signature'],parents:['for-amma-nanna'],sibling:['festivals','for-him','for-her','birthday'],friend:['birthday','midnight-surprise','signature'],team:['corporate']};
+const OC={birthday:['birthday','midnight-surprise'],anniversary:['anniversary'],festival:['festivals','hampers'],any:['bestseller','signature']};
+const fState={who:'partner',occ:'birthday',bud:'500-1000'};
+const finder=()=>{const[lo,hi]=fState.bud.split('-').map(Number);const score=p=>WHO[fState.who].filter(t=>p.tags.includes(t)).length*2+OC[fState.occ].filter(t=>p.tags.includes(t)).length*2+(p.tags.includes('bestseller')?1:0);let list=P.map(p=>[score(p),p]).filter(x=>x[0]>0);let inB=list.filter(x=>x[1].price>=lo&&x[1].price<hi);if(inB.length)list=inB;list.sort((a,b)=>b[0]-a[0]||a[1].price-b[1].price);
+$('#fRes').innerHTML=list.slice(0,3).map(([s,p])=>`<li><img src="img/${p.handle}.jpg" alt="" width="110" height="110" loading="lazy"><div><b>${esc(p.title)}</b><span class="price">${inr(p.price)}</span><div class="why">${p.price>=lo&&p.price<hi?'Fits your budget':'Closest match to your budget'}</div><button type="button" data-open="${p.handle}">Personalise</button></div></li>`).join('')};
+document.querySelectorAll('.qs .opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fState[g.dataset.q]=b.dataset.v;finder()}));
+finder();
+$('#stTabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)stSet(Number(b.dataset.st))});
+const EVT=[['Sankranti',[0,14]],["Valentine's Day",[1,14]],["Mother's Day",'may'],["Father's Day",'jun'],['Diwali',[9,29]],['Christmas',[11,25]]];
+const nthSun=(y,m,n)=>{const d=new Date(y,m,1);return new Date(y,m,1+((7-d.getDay())%7)+7*(n-1))};
+(()=>{const now=new Date();now.setHours(0,0,0,0);let best=null;for(const y of[now.getFullYear(),now.getFullYear()+1])for(const[n,r]of EVT){const d=r==='may'?nthSun(y,4,2):r==='jun'?nthSun(y,5,3):new Date(y,r[0],r[1]);if(d-now>=4*864e5&&(!best||d<best[1]))best=[n,d]}const days=Math.round((best[1]-now)/864e5);const by=new Date(best[1]-4*864e5);$('.ann').innerHTML=`<b>${best[0]} in ${days} day${days===1?'':'s'}</b> · order by ${by.toLocaleDateString('en-IN',{day:'numeric',month:'short'})} for on-time delivery · <a href="#finder">Find a gift</a>`})();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+document.querySelectorAll('.occ li,.steps li,.duo>div,.mid .wrap>*,.faq details').forEach(el=>el.classList.add('rv'));watch();
+new MutationObserver(watch).observe($('#all'),{childList:true});
+
 renderChips();renderAll();renderBag();$('#bagCount').classList.remove('bump');
 }
 </script>
