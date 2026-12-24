@@ -6,6 +6,8 @@ Portfolio builds by RootFix. Concept projects unless noted.
 |---|---|---|
 | | **Moka Seshu portfolio (3D glass)** | https://mokaseshu.github.io/MOKA/seshu/ |
 | | **RootFix website** | https://rootfix.in |
+| | **Afterprint store (custom printing & gifts)** | https://mokaseshu.github.io/MOKA/afterprint/ |
+| | **Drobe (wardrobe & outfit planner app)** | https://mokaseshu.github.io/MOKA/drobe/ |
 | | Kapoor & Iyer Estates (luxury real estate) | https://mokaseshu.github.io/kapoor-iyer-estates/ |
 | 1 | BrightSmile Dental website | https://mokaseshu.github.io/MOKA/brightsmile-dental/ |
 | 2 | Coastal Builders website | https://mokaseshu.github.io/MOKA/coastal-builders/ |
