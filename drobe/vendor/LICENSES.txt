@@ -1,0 +1,12 @@
+Third-party files in this folder
+
+ort.wasm.min.js, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm
+ONNX Runtime Web 1.31.1
+https://github.com/microsoft/onnxruntime
+MIT License, Copyright (c) Microsoft Corporation
+
+u2netp.js
+U-2-Net (small) background removal model, as distributed by rembg (u2netp.onnx), stored base64-encoded
+https://github.com/xuebinqin/U-2-Net
+https://github.com/danielgatis/rembg
+Apache License 2.0
